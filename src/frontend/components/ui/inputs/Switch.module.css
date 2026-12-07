@@ -1,7 +1,16 @@
 .switch {
+    --switch-lead: 0.14s cubic-bezier(0.2, 0, 0, 1);
+    --switch-trail: 0.24s cubic-bezier(0.4, 0, 0.2, 1);
+    --switch-hover: 0.1s ease-out;
+
     position: relative;
     display: inline-flex;
     cursor: pointer;
+    -webkit-tap-highlight-color: transparent;
+}
+
+.switch:has(input:disabled) {
+    cursor: not-allowed;
 }
 
 .switch input {
@@ -18,19 +27,25 @@
     height: 1.5rem;
     border-radius: 999px;
     background: var(--grey);
-    transition: 0.2s;
+    transition: background var(--switch-hover);
 }
 
+/* The knob is drawn by its edges: the leading edge moves first and the trailing one follows, so it stretches while sliding. */
 .track::before {
     content: '';
     position: absolute;
     top: 0.25rem;
+    bottom: 0.25rem;
     left: 0.25rem;
-    width: 1rem;
-    height: 1rem;
-    border-radius: 50%;
+    right: 1.5rem;
+    border-radius: 999px;
     background: #ffffff;
-    transition: transform 0.2s;
+    box-shadow: 0 1px 2px rgb(0 0 0 / 0.25);
+    transition:
+        left var(--switch-lead),
+        right var(--switch-trail),
+        scale var(--switch-hover),
+        translate var(--switch-hover);
 }
 
 .switch input:checked + .track {
@@ -38,7 +53,40 @@
 }
 
 .switch input:checked + .track::before {
-    transform: translateX(1.25rem);
+    left: 1.5rem;
+    right: 0.25rem;
+    transition:
+        right var(--switch-lead),
+        left var(--switch-trail),
+        scale var(--switch-hover),
+        translate var(--switch-hover);
+}
+
+.switch:hover input:not(:disabled) + .track {
+    background: color-mix(in srgb, var(--grey), var(--foreground) 20%);
+}
+
+.switch:hover input:not(:disabled):checked + .track {
+    background: color-mix(in srgb, var(--accent), var(--brightaccent) 50%);
+}
+
+/* Hover and press stretch the knob toward the center with GPU-friendly scale and translate, separate from the slide. */
+.switch:hover input:not(:disabled) + .track::before {
+    scale: 1.125 1;
+    translate: 0.0625rem 0;
+}
+
+.switch:hover input:not(:disabled):checked + .track::before {
+    translate: -0.0625rem 0;
+}
+
+.switch:active input:not(:disabled) + .track::before {
+    scale: 1.25 1;
+    translate: 0.125rem 0;
+}
+
+.switch:active input:not(:disabled):checked + .track::before {
+    translate: -0.125rem 0;
 }
 
 .switch input:focus-visible + .track {
