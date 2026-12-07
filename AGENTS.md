@@ -16,8 +16,7 @@ Read `docs/architecture.md` before changing structure, data flow, or server/clie
 
 ## UI
 
-- The app is a plain component gallery with labeled, interactive examples. No dashboard shell, sidebar, hero, marketing copy, code samples, or code viewers.
-- Keep the GuildMarket/SeppOS look: Rubik, the original palette variables, accent borders, moving input labels, button hover glow, the number stepper, themed native selects, compact switches. Don't swap in a new design system.
+- Keep the look: Rubik, the original palette variables, accent borders, 2px or 3px borders where visually possible and appealing, moving input labels, button hover styles, the number stepper, themed native selects, compact switches. Don't swap in a new design system.
 - Every styled component gets an adjacent, same-named CSS Module. Shared values come from tokens in `globals.css`.
 - Use `showAlert`/`showConfirm` for notices and confirmations, and `Dialog` for modal forms.
 - Gallery-only examples live in `modules/Showcase`.
