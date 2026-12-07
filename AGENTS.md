@@ -12,7 +12,19 @@ Read `docs/architecture.md` before changing structure, data flow, or server/clie
 - Join class names with `cx` from `@frontend/utils/classNames`.
 - Type form submit handlers with `SubmitEvent`.
 - No `any`, unchecked casts, or suppressions.
-- Keep it simple: no speculative layers, wrappers, or unrelated refactors.
+- Prefer native HTML controls and behavior.
+- Comment non-obvious intent and tradeoffs, not what the code does.
+
+## Scope and working approach
+
+- Unless explicitly instructed to work directly on the current branch, immediately enter an isolated Git worktree on a new descriptive branch (e.g., `claude/<short-name>` or `codex/<short-name>`) off `main` before making any edits, keeping the main working directory untouched.
+- Complete the requested change, including relevant verification and documentation.
+- Keep changes focused. Avoid unrelated cleanup, renaming, formatting, dependency upgrades, or architectural refactors. Include them only when necessary for the requested change or explicitly requested by the user.
+- Reuse existing components, utilities, types, validation, and error handling before introducing alternatives.
+- Prefer straightforward implementations. Introduce abstractions when they solve a concrete problem in the current task.
+- Resolve routine implementation choices using repository conventions. Ask when missing information materially changes the intended behavior or scope.
+- Preserve unrelated work already present in the working directory.
+- Keep feature-specific rules within the relevant feature's documentation or scoped instructions.
 
 ## UI
 
@@ -24,7 +36,11 @@ Read `docs/architecture.md` before changing structure, data flow, or server/clie
 ## Server
 
 - Config with credentials, models, services, queries, and server utils are `server-only`. Client Components import only types and Server Actions.
+- Server Components by default; Client Components only for browser APIs, events, or interactive state.
 - Read through queries/services directly; never fetch the app's own API.
+- Server Actions for UI mutations; Route Handlers only when an HTTP interface is needed.
+- Don't swallow framework control flow such as `redirect()` in `try`/`catch`.
+- After mutations, revalidate affected server data and sync client state.
 - Validate untrusted input on the server and return `ActionResult`/`AppError`.
 - There is no auth. Protected operations must establish identity on the server and check ownership; hidden UI is not authorization.
 - The showcase stays stateless: no database writes, and mail previews never send.
@@ -33,9 +49,17 @@ Read `docs/architecture.md` before changing structure, data flow, or server/clie
 
 - Node.js 24 and npm; install with `npm ci`.
 - Run `npm run check` (lint, types, tests). Also run `npm run build` for routing, config, dependency, or server/client changes.
-- Add tests in `scripts/tests` for meaningful behavior. Never weaken checks to pass.
+- Keep `scripts/tests` small: core behavior, security, data integrity. Don't add a permanent test for every change. Never weaken checks to pass.
+- Verify UI, styling, and animations in a browser when available; keep temporary checks and fixtures out of the repo.
 - Keep secrets out of code. When a convention changes, update `.env.example`, README, and `docs/architecture.md`.
-- Report which checks actually ran, and say when something was only verified locally or with mocks.
+- Report which checks actually ran, and say when something was only verified locally or with mocks. Never claim an unperformed check passed.
+
+## Delivery
+
+- Review the final diff for accidental changes before finishing.
+- Unless told to skip it, commit in the worktree, push the branch to `origin`, and open a PR against `main` (`gh pr create`). Summarize behavior, reason, verification, and the PR link.
+- Never merge or deploy without the user's go-ahead.
+- Update this file when shared conventions change.
 
 <!-- BEGIN:nextjs-agent-rules -->
 
