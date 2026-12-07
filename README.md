@@ -1,6 +1,6 @@
 # templateNextjsApp
 
-Next.js starter based on [GuildMarket](https://github.com/nicksaxer/guildmarket) and [SeppOS](https://github.com/nicksaxer/SeppOS). The app is a gallery of the shared components.
+Next.js starter. The app is a gallery of shared components.
 
 ## Develop
 
