@@ -5,13 +5,20 @@
     gap: 1rem;
 }
 
-.disclosure {
-    --slide-down-duration: 400ms;
+.trigger {
+    display: flex;
+    align-items: center;
+    gap: 0.5em;
 }
 
 .disclosure > summary {
     cursor: pointer;
     width: fit-content;
+}
+
+/* Safari keeps its own marker even when the summary is not a list item. */
+.disclosure > summary::-webkit-details-marker {
+    display: none;
 }
 
 .stage {

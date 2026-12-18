@@ -1,0 +1,32 @@
+.chevron {
+    flex-shrink: 0;
+    width: 1em;
+    height: 1em;
+    fill: none;
+    stroke: currentColor;
+    stroke-width: 0.15em;
+    stroke-linecap: round;
+    stroke-linejoin: round;
+}
+
+/* Flipping through a flat line with a constant stroke bends the wings instead of spinning the icon. */
+.chevron path {
+    vector-effect: non-scaling-stroke;
+    transform-origin: 8px 8px;
+    transition: transform var(--slide-down-duration, 260ms) ease-in-out;
+}
+
+.chevron[data-open='true'] path,
+details[open] > summary .chevron:not([data-open]) path {
+    transform: scaleY(-1);
+}
+
+/* Separate rule: browsers without :open would drop the whole selector list above. */
+select:open + .chevron:not([data-open]) path {
+    transform: scaleY(-1);
+}
+
+/* Select pickers appear instantly, so a slow start would read as a delay. */
+select + .chevron path {
+    transition-timing-function: ease-out;
+}

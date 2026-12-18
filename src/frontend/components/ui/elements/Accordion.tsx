@@ -2,7 +2,7 @@
 
 import { type ReactNode, useId, useState } from 'react';
 import SlideDown from '../animations/SlideDown';
-import Icon from './Icon';
+import Chevron from './Chevron';
 import cx from '@frontend/utils/classNames';
 import styles from './Accordion.module.css';
 
@@ -14,7 +14,7 @@ export default function Accordion({title, children, defaultOpen = false, classNa
             <h3>
                 <button id={`${id}-trigger`} aria-expanded={open} aria-controls={`${id}-panel`} onClick={() => setOpen(value => !value)}>
                     {title}
-                    <Icon name={open ? 'dash' : 'plus'} />
+                    <Chevron open={open} />
                 </button>
             </h3>
             <SlideDown id={`${id}-panel`} role="region" aria-labelledby={`${id}-trigger`} open={open}>

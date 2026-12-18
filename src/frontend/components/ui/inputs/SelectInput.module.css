@@ -40,14 +40,8 @@
     top: 50%;
     inset-inline-end: 1em;
     translate: 0 -50%;
-    width: 0.75rem;
     color: var(--accent);
     pointer-events: none;
-    transition: rotate 0.2s;
-}
-
-.input:open + .chevron {
-    rotate: 180deg;
 }
 
 @supports (appearance: base-select) and selector(::picker(select)) {

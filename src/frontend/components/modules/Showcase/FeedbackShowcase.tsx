@@ -127,7 +127,7 @@ export default function FeedbackShowcase() {
                             <form onSubmit={saveDialog} className={styles.dialogForm}>
                                 <TextInput label="Name" name="name" defaultValue={dialogName} required />
                                 <div className={styles.buttonRow}>
-                                    <Button type="submit" filled>Save</Button>
+                                    <Button simple type="submit" filled>Save</Button>
                                     <Button simple onClick={() => setDialogOpen(false)}>Cancel</Button>
                                 </div>
                             </form>

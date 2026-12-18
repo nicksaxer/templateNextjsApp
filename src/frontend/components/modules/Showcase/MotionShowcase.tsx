@@ -2,6 +2,7 @@
 
 import { useState } from 'react';
 import Accordion from '@frontend/components/ui/elements/Accordion';
+import Chevron from '@frontend/components/ui/elements/Chevron';
 import Tabs, { Tab } from '@frontend/components/ui/elements/Tabs';
 import SlideDown from '@frontend/components/ui/animations/SlideDown';
 import FadeIn from '@frontend/components/ui/animations/FadeIn';
@@ -21,7 +22,9 @@ export default function MotionShowcase() {
             <div className={styles.examples}>
                 <div className={styles.example}>
                     <h3>SlideDown</h3>
-                    <Button aria-expanded={open} aria-controls="sliding-details" onClick={() => setOpen(value => !value)} bsicon={open ? 'bi-chevron-up' : 'bi-chevron-down'}>{open ? 'Close SlideDown' : 'Open SlideDown'}</Button>
+                    <Button aria-expanded={open} aria-controls="sliding-details" onClick={() => setOpen(value => !value)}>
+                        <span className={motionStyles.trigger}><Chevron open={open} />{open ? 'Close SlideDown' : 'Open SlideDown'}</span>
+                    </Button>
                     <SlideDown open={open} id="sliding-details">
                         <div className={motionStyles.slideContent}>
                             <TextInput label="Retained value" placeholder="Type, close, and reopen" />
@@ -30,7 +33,7 @@ export default function MotionShowcase() {
                         </div>
                     </SlideDown>
                     <details className={motionStyles.disclosure}>
-                        <summary>Native disclosure</summary>
+                        <summary className={motionStyles.trigger}><Chevron />Native disclosure</summary>
                         <SlideDown id="native-disclosure">
                             <div className={motionStyles.slideContent}>
                                 <TextInput label="Disclosure draft" placeholder="Type, close, and reopen" />

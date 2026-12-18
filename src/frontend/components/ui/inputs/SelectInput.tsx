@@ -1,8 +1,7 @@
 'use client';
 
 import { type ComponentPropsWithoutRef, useId, useLayoutEffect, useRef } from 'react';
-import { faChevronDown } from '@fortawesome/free-solid-svg-icons';
-import { FontAwesomeIcon } from '@fortawesome/react-fontawesome';
+import Chevron from '@frontend/components/ui/elements/Chevron';
 import cx from '@frontend/utils/classNames';
 import inputStyles from './TextInput.module.css';
 import styles from './SelectInput.module.css';
@@ -31,7 +30,7 @@ export default function SelectInput({label, grey, id, className, children, value
         <div className={cx(inputStyles.wrapper, styles.wrapper, grey && inputStyles.grey, grey && styles.grey, className)} data-invalid={props['aria-invalid'] === true || props['aria-invalid'] === 'true'}>
             <label htmlFor={inputId} className={inputStyles.label}>{label}</label>
             <select {...props} ref={ref} id={inputId} className={styles.input} value={value} defaultValue={value === undefined ? defaultValue : undefined}>{children}</select>
-            <FontAwesomeIcon icon={faChevronDown} className={styles.chevron} aria-hidden="true" />
+            <Chevron className={styles.chevron} />
         </div>
     );
 }
