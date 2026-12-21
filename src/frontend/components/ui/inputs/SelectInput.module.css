@@ -77,6 +77,7 @@
         color: var(--foreground);
         font-size: 1rem;
         overflow-wrap: anywhere;
+        transition: 0.15s background;
     }
 
     .input option:hover, .input option:focus {
