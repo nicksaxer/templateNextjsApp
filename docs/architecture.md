@@ -46,7 +46,7 @@ The layers are ordered by responsibility, not a chain every call must pass throu
 
 - **Stateless showcase:** the example validates a model but never saves it or sends mail, so the public app runs without a database or SMTP. The live adapters are building blocks for real projects.
 - **Lazy config:** env is validated when used, so missing optional integrations don't break unrelated pages.
-- **Mail:** template names are allowlisted and variables escaped. `next.config.ts` traces `07_mailtemplates` into the build, so moving it means updating both.
+- **Mail:** each template is an `.html` and a `.txt` file; HTML templates wrap themselves in `base.html` and reuse `components`. Subject, inbox preview, and footer reason live in `mail.service.ts`. Styles are inline because many clients ignore `<style>`, which only adds dark mode and phone spacing. Template names are allowlisted and HTML variables escaped. `next.config.ts` traces `07_mailtemplates` into the build, so moving it means updating both.
 - **Theme:** GuildMarket palette and dark theme by default, rendered on the server from a cookie. Tokens sit on the document so native dialogs inherit them.
 - **UI states:** loading, empty, and error states are part of every feature (`Skeleton`, `EmptyState`, `ErrorMessage`).
 - **Fields:** `Field` owns the moving label, hint, and error for `TextInput`, `TextArea`, `SelectInput`, and new labelled inputs. `className` lands on its outermost element.

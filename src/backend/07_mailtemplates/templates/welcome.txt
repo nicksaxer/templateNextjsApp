@@ -1,0 +1,5 @@
+Welcome, {{name}}!
+
+Your account is ready. Sign in and start your first project.
+
+Sign in: {{url}}

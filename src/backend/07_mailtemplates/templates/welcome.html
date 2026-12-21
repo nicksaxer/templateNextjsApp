@@ -1,2 +1,5 @@
-<h2 style="color:#333333;">Welcome, <span style="color:#0096a8;">{{name}}</span>!</h2>
-<p style="color:#555555;">Your account at {{appName}} is ready.</p>
+{{#> base}}
+{{#> heading}}Welcome, <span style="color:#0096a8;">{{name}}</span>!{{/heading}}
+<p style="margin:0;">Your account is ready. Sign in and start your first project.</p>
+{{> button url=url label="Sign in"}}
+{{/base}}

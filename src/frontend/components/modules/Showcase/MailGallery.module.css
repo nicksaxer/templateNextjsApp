@@ -1,3 +1,48 @@
 .gallery {
-    max-width: 780px;
+    display: grid;
+    grid-template-columns: 17rem minmax(0, 1fr);
+    gap: 1.5rem;
+    align-items: start;
+}
+
+.inbox {
+    display: flex;
+    flex-direction: column;
+    gap: 0.5rem;
+}
+
+.message {
+    display: flex;
+    flex-direction: column;
+    gap: 0.2rem;
+    padding: 0.7rem 0.9rem;
+    border: 2px solid var(--border);
+    border-radius: 0.5em;
+    text-align: left;
+    overflow-wrap: anywhere;
+    transition: background-color 0.2s, border-color 0.2s;
+}
+
+.message:hover {
+    background: var(--button-background);
+}
+
+.message[aria-pressed='true'] {
+    border-color: var(--accent);
+    background: var(--button-background);
+}
+
+.subject {
+    font-weight: 500;
+}
+
+.preview {
+    color: var(--grey);
+    font-size: 0.85rem;
+}
+
+@media (max-width: 800px) {
+    .gallery {
+        grid-template-columns: minmax(0, 1fr);
+    }
 }

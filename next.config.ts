@@ -2,7 +2,7 @@ import type { NextConfig } from 'next';
 
 const nextConfig: NextConfig = {
     output: process.env.NEXT_STANDALONE === '1' ? 'standalone' : undefined,
-    outputFileTracingIncludes: {'/*': ['./src/backend/07_mailtemplates/**/*.html']},
+    outputFileTracingIncludes: {'/*': ['./src/backend/07_mailtemplates/**/*.{html,txt}']},
     allowedDevOrigins: ['3000--main--seppos--nicksaxer.dev.guildmarket.net'],
 };
 

@@ -1,0 +1,13 @@
+{{name}}
+
+Here is the summary of your project.
+
+Plan: {{plan}}
+People: {{seats}}
+Price per person: {{price}}
+Monthly total: {{total}}
+{{#if notes}}
+
+Your notes:
+{{notes}}
+{{/if}}

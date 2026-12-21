@@ -1,13 +1,50 @@
 <!doctype html>
 <html lang="en">
-    <head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1"><title>{{subject}}</title></head>
-    <body style="font-family:Segoe UI,Helvetica,sans-serif;background-color:#f0f0f0;color:#333333;margin:0;padding:0;line-height:1.5;">
-        <table role="presentation" style="width:100%;border-spacing:0;"><tr><td style="padding:20px;">
-            <table role="presentation" align="center" style="max-width:600px;width:100%;margin:auto;background:#ffffff;padding:20px 20px 0;border-radius:10px;border-spacing:0;">
-                <tr><td style="padding:20px;text-align:center;background:#0096a8;color:white;border-radius:6px;">{{> header}}</td></tr>
-                <tr><td style="padding:20px 20px 50px;">{{{content}}}</td></tr>
-                <tr><td style="text-align:center;padding:15px 15px 20px;border-top:1px solid #dddddd;">{{> footer}}</td></tr>
-            </table>
-        </td></tr></table>
+    <head>
+        <meta charset="utf-8">
+        <meta name="viewport" content="width=device-width, initial-scale=1">
+        <meta name="color-scheme" content="light dark">
+        <meta name="supported-color-schemes" content="light dark">
+        <title>{{subject}}</title>
+        <style>
+            /* Clients that drop this block still get the complete light design from the inline styles. */
+            :root { color-scheme: light dark; }
+            @media (max-width: 480px) {
+                .outer { padding: 12px 8px !important; }
+                .card { padding: 12px 12px 0 !important; }
+                .content { padding: 24px 8px 32px !important; }
+            }
+            @media (prefers-color-scheme: dark) {
+                .page { background-color: #101010 !important; }
+                .card { background-color: #111e27 !important; }
+                .box { background-color: #172b3a !important; }
+                .text { color: #ededed !important; }
+                .muted { color: #a3a3a3 !important; }
+                .line { border-color: #313f49 !important; }
+            }
+        </style>
+    </head>
+    <body class="page" style="margin:0;padding:0;background-color:#f0f0f0;">
+        <!-- Shown next to the subject in the inbox. The invisible characters keep body text from following it. -->
+        <div style="display:none;max-height:0;overflow:hidden;mso-hide:all;">{{preview}}&#847;&zwnj;&nbsp;&#847;&zwnj;&nbsp;&#847;&zwnj;&nbsp;&#847;&zwnj;&nbsp;&#847;&zwnj;&nbsp;&#847;&zwnj;&nbsp;&#847;&zwnj;&nbsp;&#847;&zwnj;&nbsp;&#847;&zwnj;&nbsp;&#847;&zwnj;&nbsp;&#847;&zwnj;&nbsp;&#847;&zwnj;&nbsp;&#847;&zwnj;&nbsp;&#847;&zwnj;&nbsp;&#847;&zwnj;&nbsp;&#847;&zwnj;&nbsp;&#847;&zwnj;&nbsp;&#847;&zwnj;&nbsp;&#847;&zwnj;&nbsp;&#847;&zwnj;&nbsp;</div>
+        <table role="presentation" class="page" width="100%" cellpadding="0" cellspacing="0" style="background-color:#f0f0f0;">
+            <tr>
+                <td align="center" class="outer" style="padding:24px 16px;">
+                    <table role="presentation" class="card" width="100%" cellpadding="0" cellspacing="0" style="max-width:600px;padding:20px 20px 0;background-color:#ffffff;border-radius:12px;border-collapse:separate;text-align:left;font-family:Rubik,'Segoe UI',Helvetica,Arial,sans-serif;">
+                        <tr>
+                            <td align="center" bgcolor="#0096a8" style="padding:22px 20px;border-radius:8px;">{{> header}}</td>
+                        </tr>
+                        <tr>
+                            <td class="content text" style="padding:32px 20px 40px;font-size:16px;line-height:1.6;color:#333333;">
+                                {{> @partial-block}}
+                            </td>
+                        </tr>
+                        <tr>
+                            <td align="center" class="muted line" style="padding:18px 20px 22px;border-top:1px solid #dddddd;font-size:12px;line-height:1.5;color:#666666;">{{> footer}}</td>
+                        </tr>
+                    </table>
+                </td>
+            </tr>
+        </table>
     </body>
 </html>

@@ -1,12 +1,12 @@
 import 'server-only';
-import { getExamplePlans } from '@backend/services/example';
+import { createProjectDraft, getExamplePlans, getProjectMail } from '@backend/services/example';
 import { renderMail } from '@backend/services/system';
 
 export async function getShowcase() {
-    const plans = getExamplePlans();
-    const [welcome, project] = await Promise.all([
-        renderMail({type: 'welcome', name: 'Alex'}),
-        renderMail({type: 'project', name: 'Sunday Studio', plan: 'Studio', seats: 3, total: 'CHF 57.00'})
+    const project = await createProjectDraft({name: 'Sunday Studio', email: 'alex@example.com', plan: 'studio', seats: 3, notes: 'We start with the spring collection and add the rest of the team in May.', updates: true});
+    const mails = await Promise.all([
+        renderMail({type: 'welcome', name: 'Alex', url: 'https://example.com'}),
+        renderMail(getProjectMail(project))
     ]);
-    return {plans, mails: [welcome, project]};
+    return {plans: getExamplePlans(), mails};
 }

@@ -41,8 +41,7 @@ export default function ProjectForm({plans}: {plans: ExamplePlan[]}) {
             <div ref={resultRef} tabIndex={-1} aria-label="Form result" className={styles.stack}>
                 {state && !state.success && <ErrorMessage>{state.message}</ErrorMessage>}
                 {state?.success ? <>
-                    <h3>{state.data.project.name}</h3>
-                    <p role="status">Valid form · {state.data.project.seats} people · {formatCurrency(state.data.project.monthlyTotal)}</p>
+                    <p role="status">Valid form · {state.data.project.seats} {state.data.project.seats === 1 ? 'person' : 'people'} · {formatCurrency(state.data.project.monthlyTotal)}</p>
                     <MailPreview mail={state.data.mail} />
                 </> : <p>Submit the form to see validation messages or the result.</p>}
             </div>

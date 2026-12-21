@@ -1,1 +1,1 @@
-export { createProjectDraft, getExamplePlans } from './project.service';
+export { createProjectDraft, getExamplePlans, getProjectMail } from './project.service';
