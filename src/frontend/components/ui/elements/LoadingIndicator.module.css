@@ -4,6 +4,8 @@
     min-height: 60dvh;
     width: 100%;
     padding: 2rem;
+    /* Keeps the spinning icon from forcing GPU layers onto the rest of the page. */
+    contain: paint;
 }
 
 .loading[data-delayed='true'] {
@@ -34,12 +36,6 @@
 @keyframes reveal {
     to {
         visibility: visible;
-    }
-}
-
-@media (prefers-reduced-motion: reduce) {
-    .icon {
-        animation: none;
     }
 }
 

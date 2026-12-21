@@ -17,6 +17,7 @@
     --green2: #00c300;
     --success: #49ff61;
     --lightgreen: #497050;
+    --warning: #d99d24;
 
     --button-background: rgb(from var(--mediumaccent) r g b / 0.5);
     --surface: var(--blackaccent);
@@ -25,6 +26,7 @@
 
     color-scheme: dark;
 
+    --font-rubik: 'Rubik Variable';
     --fa-width: auto;
 }
 
@@ -62,6 +64,11 @@ html::-webkit-scrollbar {
     display: none;
 }
 
+/* Modal dialogs make the page inert but would still let it scroll behind them. */
+html:has(dialog:modal) {
+    overflow: hidden;
+}
+
 body {
     margin: 0;
     min-height: 100dvh;
@@ -97,33 +104,28 @@ button {
     -webkit-tap-highlight-color: transparent;
 }
 
+/* Fast clicks on a disclosure would otherwise select its text. */
+summary {
+    cursor: pointer;
+    user-select: none;
+}
+
 h1 {
     margin: 0 0 2rem 0;
     font-size: 3.5rem;
     font-weight: bold;
-    display: flex;
-    justify-content: center;
 }
 
 h2 {
     margin: 0 0 2rem 0;
     font-size: 2rem;
     font-weight: bold;
-    display: flex;
-    justify-content: center;
-}
-
-.textline {
-    font-size: 25px;
-    display: flex;
-    justify-content: center;
-    line-height: 1.5;
 }
 
 code,
 pre,
 kbd {
-    font-family: var(--font-geist-mono), monospace;
+    font-family: ui-monospace, monospace;
 }
 
 :focus-visible {
@@ -148,10 +150,6 @@ kbd {
         transition: none !important;
         animation: none !important;
     }
-}
-
-:root {
-    --font-rubik: 'Rubik Variable';
 }
 
 :root[data-palette='guildmarket'] {

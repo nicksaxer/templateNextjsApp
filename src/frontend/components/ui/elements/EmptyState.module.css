@@ -7,7 +7,6 @@
     text-align: center;
 }
 
-.empty > i,
 .empty > svg {
     font-size: 2rem;
     color: var(--grey);

@@ -1,7 +1,7 @@
-import type { AlertType } from './Alert';
+import type { Tone } from '@frontend/components/ui/elements/AlertBadge';
 import styles from './AlertIcon.module.css';
 
-export default function AlertIcon({type}: {type: AlertType}) {
+export default function AlertIcon({type}: {type: Tone}) {
     return (
         <svg className={styles.icon} data-type={type} viewBox="0 0 100 100" fill="none" stroke="currentColor" strokeWidth="3" strokeLinecap="round" strokeLinejoin="round" aria-hidden="true" focusable="false">
             <circle className={styles.track} cx="50" cy="50" r="42" />

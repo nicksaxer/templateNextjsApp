@@ -32,7 +32,7 @@
 }
 
 .alert[data-type='warning'] {
-    --alert-color: #d98524;
+    --alert-color: var(--warning);
 }
 
 .alert[data-type='error'] {

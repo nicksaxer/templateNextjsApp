@@ -29,7 +29,7 @@
 }
 
 .stepper.grey {
-    --accent: var(--grey)
+    --accent: var(--grey);
 }
 
 .stepper > button:hover {

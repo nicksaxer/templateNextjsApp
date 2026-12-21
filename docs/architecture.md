@@ -49,7 +49,9 @@ The layers are ordered by responsibility, not a chain every call must pass throu
 - **Mail:** template names are allowlisted and variables escaped. `next.config.ts` traces `07_mailtemplates` into the build, so moving it means updating both.
 - **Theme:** GuildMarket palette and dark theme by default, rendered on the server from a cookie. Tokens sit on the document so native dialogs inherit them.
 - **UI states:** loading, empty, and error states are part of every feature (`Skeleton`, `EmptyState`, `ErrorMessage`).
+- **Fields:** `Field` owns the moving label, hint, and error for `TextInput`, `TextArea`, `SelectInput`, and new labelled inputs. `className` lands on its outermost element.
 - **Reduced motion:** `globals.css` disables transitions and animations, so content must be visible and usable without an animation finishing.
+- **Animated icons:** clip looping `transform` animations with `contain: paint` and don't put `transform` transitions on SVG paths with a non-scaling stroke. Both create oversized GPU layers that can freeze the page.
 - **Disclosure:** `Accordion` for a heading that shows or hides content, `SlideDown` for panels a component opens itself, and `Dialog` forms that save on their own instead of separate settings screens. Triggers that expand content use `Chevron`.
 - **Tests:** Node tests import utils through `@backend/utils/*` instead of the barrel, which pulls in Next.js navigation code.
 - **Deploy:** CI runs checks, then publishes the Docker image to GHCR as `latest` and as the package version. `npm version` syncs the tag in `compose.yaml`. Portainer pulls it and checks `/api/health`.

@@ -5,11 +5,15 @@
 
     position: relative;
     display: inline-flex;
+    align-items: center;
+    gap: 0.5em;
     cursor: pointer;
+    user-select: none;
     -webkit-tap-highlight-color: transparent;
 }
 
 .switch:has(input:disabled) {
+    opacity: 0.6;
     cursor: not-allowed;
 }
 
@@ -23,6 +27,7 @@
 
 .track {
     position: relative;
+    flex-shrink: 0;
     width: 2.75rem;
     height: 1.5rem;
     border-radius: 999px;
@@ -92,8 +97,4 @@
 .switch input:focus-visible + .track {
     outline: 2px solid var(--accent);
     outline-offset: 4px;
-}
-
-.switch input:disabled + .track {
-    opacity: 0.5;
 }

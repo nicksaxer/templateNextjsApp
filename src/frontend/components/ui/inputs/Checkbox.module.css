@@ -8,6 +8,7 @@
 
 .checkbox input {
     appearance: none;
+    flex-shrink: 0;
     margin: 0;
     width: 1.5em;
     height: 1.5em;

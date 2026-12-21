@@ -23,7 +23,6 @@
 }
 
 .stroke {
-    stroke-width: 4.5;
     stroke-dasharray: 1;
     stroke-dashoffset: 0;
     animation: draw 320ms 260ms ease-out both;
@@ -117,12 +116,5 @@
 
     75% {
         transform: translateX(-2px);
-    }
-}
-
-@media (prefers-reduced-motion: reduce) {
-    .icon,
-    .icon * {
-        animation: none;
     }
 }

@@ -1,12 +1,19 @@
-.Line {
+.line {
+    display: flex;
+    align-items: center;
     width: 100%;
-    text-align: center;
-    border-bottom: 1px solid var(--border);
     line-height: 0;
 }
 
-.Line span {
+/* Two segments instead of a masked line, so the label works on any background. */
+.line::before,
+.line::after {
+    content: '';
+    flex: 1;
+    border-bottom: 1px solid var(--border);
+}
+
+.line span {
     color: var(--grey);
     padding: 0 10px;
-    background-color: var(--background);
 }

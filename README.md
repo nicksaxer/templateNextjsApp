@@ -21,6 +21,6 @@ CI publishes `ghcr.io/nicksaxer/templatenextjsapp` after checks pass on `main`. 
 
 ## New project
 
-Use as a GitHub template, rename in `package.json` and `app.config.ts`, then delete the `example` files and the Showcase module. Set `APP_IMAGE` to the new image path. There is no auth: add one before storing private data.
+Use as a GitHub template, rename in `package.json` and `app.config.ts`, then delete the `example` files and the Showcase module. Set `APP_IMAGE` to the new image path. Search engines are blocked by default: remove `robots` from `src/app/(frontend)/layout.tsx` for a public site. There is no auth: add one before storing private data.
 
 Structure and conventions: [docs/architecture.md](docs/architecture.md) and [AGENTS.md](AGENTS.md).

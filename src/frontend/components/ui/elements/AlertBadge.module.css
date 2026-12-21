@@ -22,10 +22,10 @@
 }
 
 .alert[data-tone='warning'] {
-    --tone: #d99d24;
+    --tone: var(--warning);
 }
 
-.alert[data-tone='danger'] {
+.alert[data-tone='error'] {
     --tone: var(--error);
 }
 

@@ -1,8 +1,9 @@
 'use client';
 
 import { useState } from 'react';
-import { faImage, faTrashCan } from '@fortawesome/free-solid-svg-icons';
+import { faArrowDown, faImage, faTrashCan } from '@fortawesome/free-solid-svg-icons';
 import Button from '@frontend/components/ui/inputs/Button';
+import LinkButton from '@frontend/components/ui/inputs/LinkButton';
 import TextInput from '@frontend/components/ui/inputs/TextInput';
 import NumberInput from '@frontend/components/ui/inputs/NumberInput';
 import SelectInput from '@frontend/components/ui/inputs/SelectInput';
@@ -27,12 +28,12 @@ export default function InputsShowcase() {
                     <Button simple filled onClick={() => setClicks(value => value + 1)}>Simple filled</Button>
                     <Button icon={faImage} simple onClick={() => setClicks(value => value + 1)}>Simple icon</Button>
                     <Button icon={faImage} simple filled onClick={() => setClicks(value => value + 1)}>Simple filled icon</Button>
-                    <Button bsicon="bi-image" onClick={() => setClicks(value => value + 1)}>Bootstrap icon</Button>
-                    <Button icon={faImage} onClick={() => setClicks(value => value + 1)}>Font Awesome icon</Button>
-                    <Button iconOnly icon={faImage} onClick={() => setClicks(value => value + 1)} />
-                    <Button iconOnly simple icon={faImage} onClick={() => setClicks(value => value + 1)} />
+                    <Button icon={faImage} onClick={() => setClicks(value => value + 1)}>Icon</Button>
+                    <Button iconOnly icon={faImage} aria-label="Icon only" onClick={() => setClicks(value => value + 1)} />
+                    <Button iconOnly simple icon={faImage} aria-label="Simple icon only" onClick={() => setClicks(value => value + 1)} />
                     <Button icon={faTrashCan} danger onClick={() => setClicks(value => value + 1)}>Danger</Button>
                     <Button icon={faTrashCan} danger filled onClick={() => setClicks(value => value + 1)}>Danger filled</Button>
+                    <LinkButton href="#inputs" icon={faArrowDown}>Link button</LinkButton>
                     <Button disabled>Disabled</Button>
                     <Button pending>Loading...</Button>
                 </div>
@@ -83,12 +84,16 @@ export default function InputsShowcase() {
                                 <option value="second">Second option</option>
                                 <option value="third">Third option</option>
                             </SelectInput>
+                            <SelectInput label="Select with error" defaultValue="" error="Choose an option.">
+                                <option value="" disabled>Choose an option</option>
+                                <option value="first">First option</option>
+                            </SelectInput>
                             <SelectInput label="Disabled select" disabled>
                                 <option>Disabled option</option>
                             </SelectInput>
                             <h3>Switch & checkbox</h3>
-                            <div className={styles.row}><Switch label="Example switch" checked={enabled} onChange={setEnabled} /><span>{enabled ? 'On' : 'Off'}</span></div>
-                            <div className={styles.row}><Switch label="Disabled switch" checked disabled onChange={() => {}} /><span>Disabled</span></div>
+                            <Switch label="Example switch" checked={enabled} onChange={setEnabled} />
+                            <Switch label="Disabled switch" checked disabled onChange={() => {}} />
                             <Checkbox label="Example checkbox" name="checkbox" />
                             <Checkbox label="Disabled checkbox" disabled defaultChecked />
                         </div>

@@ -1,15 +1,15 @@
 'use client';
 
 import { type ReactNode, useId, useLayoutEffect, useRef, useSyncExternalStore } from 'react';
+import { faXmark } from '@fortawesome/free-solid-svg-icons';
 import AlertIcon from './AlertIcon';
+import type { Tone } from '@frontend/components/ui/elements/AlertBadge';
 import Button from '@frontend/components/ui/inputs/Button';
 import styles from './Alert.module.css';
 
-export type AlertType = 'info' | 'warning' | 'error' | 'success';
-
 interface AlertRequest {
     id: number;
-    type: AlertType;
+    type: Tone;
     title: string;
     content: ReactNode;
     confirmLabel?: string;
@@ -37,7 +37,7 @@ function getServerSnapshot() {
     return null;
 }
 
-function enqueueAlert(type: AlertType, title: string, content: ReactNode, confirmLabel?: string): Promise<boolean> {
+function enqueueAlert(type: Tone, title: string, content: ReactNode, confirmLabel?: string): Promise<boolean> {
     if (typeof window === 'undefined') {throw new Error('Alert dialogs must be shown in the browser.');}
     return new Promise(resolve => {
         requests = [...requests, {id: nextId++, type, title, content, confirmLabel, resolve}];
@@ -45,7 +45,7 @@ function enqueueAlert(type: AlertType, title: string, content: ReactNode, confir
     });
 }
 
-export function showAlert(type: AlertType, title: string, content: ReactNode): Promise<void> {
+export function showAlert(type: Tone, title: string, content: ReactNode): Promise<void> {
     return enqueueAlert(type, title, content).then(() => undefined);
 }
 
@@ -107,7 +107,7 @@ function AlertBox({request}: {request: AlertRequest}) {
         >
             <div className={styles.inner}>
                 <div className={styles.header}>
-                    <Button simple iconOnly bsicon="bi-x-lg" aria-label="Close alert" onClick={close} />
+                    <Button simple iconOnly icon={faXmark} aria-label="Close alert" onClick={close} />
                 </div>
                 <div className={styles.message}>
                     <AlertIcon type={request.type} />

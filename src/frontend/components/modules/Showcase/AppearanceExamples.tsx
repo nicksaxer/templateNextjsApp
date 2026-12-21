@@ -17,7 +17,7 @@ export default function AppearanceExamples({initialTheme}: {initialTheme: Theme}
         <div className={styles.buttonRow}>
             <Button simple filled={palette === 'seppos'} aria-pressed={palette === 'seppos'} onClick={() => choosePalette('seppos')}>SeppOS</Button>
             <Button simple filled={palette === 'guildmarket'} aria-pressed={palette === 'guildmarket'} onClick={() => choosePalette('guildmarket')}>GuildMarket</Button>
-            <span className={styles.row}>Dark mode <Switch label="Dark mode" checked={theme === 'dark'} onChange={checked => {const next = checked ? 'dark' : 'light'; updateTheme(next); setTheme(next);}} /></span>
+            <Switch label="Dark mode" checked={theme === 'dark'} onChange={checked => {const next = checked ? 'dark' : 'light'; updateTheme(next); setTheme(next);}} />
         </div>
     );
 }

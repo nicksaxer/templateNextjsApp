@@ -7,10 +7,10 @@
 }
 
 .badge[data-tone='warning'] {
-    --tone: #d99d24;
+    --tone: var(--warning);
 }
 
-.badge[data-tone='danger'] {
+.badge[data-tone='error'] {
     --tone: var(--error);
 }
 

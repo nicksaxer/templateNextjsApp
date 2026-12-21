@@ -21,9 +21,3 @@
         opacity: 0.4;
     }
 }
-
-@media (prefers-reduced-motion: reduce) {
-    .skeleton span {
-        animation: none;
-    }
-}

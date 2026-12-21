@@ -10,8 +10,10 @@ export default function InfoBox({children, className, ...props}: ComponentPropsW
     const id = useId();
 
     return (
-        <span {...props} className={cx(styles.InfoWrapper, className)}>
-            <FontAwesomeIcon icon={faCircleQuestion} className={styles.icon} aria-hidden="true" tabIndex={0} aria-label="More information" aria-describedby={id} />
+        <span {...props} className={cx(styles.infoBox, className)}>
+            <button type="button" className={styles.trigger} aria-label="More information" aria-describedby={id}>
+                <FontAwesomeIcon icon={faCircleQuestion} aria-hidden="true" />
+            </button>
             <span id={id} className={styles.text} role="tooltip">{children}</span>
         </span>
     );

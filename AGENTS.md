@@ -31,6 +31,8 @@ Read `docs/architecture.md` before changing structure, data flow, or server/clie
 - Keep the look: Rubik, the original palette variables, accent borders, 2px or 3px borders where visually possible and appealing, moving input labels, button hover styles, the number stepper, themed native selects, compact switches. Don't swap in a new design system.
 - Every styled component gets an adjacent, same-named CSS Module. Shared values come from tokens in `globals.css`.
 - Use `showAlert`/`showConfirm` for notices and confirmations, and `Dialog` for modal forms.
+- Icons are Font Awesome definitions passed as `icon={faName}`. Use `Button` for actions and `LinkButton` for navigation.
+- Status variants use the shared `Tone` (`info`, `success`, `warning`, `error`); `danger` is only for destructive buttons.
 - Gallery-only examples live in `modules/Showcase`.
 
 ## Server

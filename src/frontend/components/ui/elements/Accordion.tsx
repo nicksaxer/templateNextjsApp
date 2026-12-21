@@ -12,7 +12,7 @@ export default function Accordion({title, children, defaultOpen = false, classNa
     return (
         <div className={cx(styles.accordion, className)}>
             <h3>
-                <button id={`${id}-trigger`} aria-expanded={open} aria-controls={`${id}-panel`} onClick={() => setOpen(value => !value)}>
+                <button type="button" id={`${id}-trigger`} aria-expanded={open} aria-controls={`${id}-panel`} onClick={() => setOpen(value => !value)}>
                     {title}
                     <Chevron open={open} />
                 </button>

@@ -6,7 +6,6 @@ import VersionFooter from '@frontend/components/layout/VersionFooter';
 import { AlertHost } from '@frontend/components/modules/Alert';
 import { getTheme } from '@frontend/utils/prefs';
 import '@fortawesome/fontawesome-svg-core/styles.css';
-import 'bootstrap-icons/font/bootstrap-icons.css';
 import '@fontsource-variable/rubik';
 import './globals.css';
 

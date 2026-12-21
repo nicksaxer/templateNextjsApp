@@ -21,9 +21,9 @@
     padding: 0.25em 1em;
     width: 10em;
     max-width: 100%;
-    color: var(--foreground);
+    color: rgb(from var(--foreground) r g b / 0.7);
     font-weight: 500;
-    transition: background-color 0.2s;
+    transition: 0.2s;
 }
 
 .tabs button > span {
@@ -33,10 +33,11 @@
 }
 
 .tabs button:hover {
-    background: rgb(from var(--grey) r g b / 0.1);
+    color: var(--foreground);
 }
 
 .tabs button[aria-selected='true'] {
+    color: var(--foreground);
     background: rgb(from var(--brightaccent) r g b / 0.2);
 }
 

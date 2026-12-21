@@ -12,7 +12,6 @@
 }
 
 .disclosure > summary {
-    cursor: pointer;
     width: fit-content;
 }
 

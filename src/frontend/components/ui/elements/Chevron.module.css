@@ -1,3 +1,9 @@
+@property --chevron-flip {
+    syntax: '<number>';
+    inherits: false;
+    initial-value: 1;
+}
+
 .chevron {
     flex-shrink: 0;
     width: 1em;
@@ -9,21 +15,26 @@
     stroke-linejoin: round;
 }
 
-/* Flipping through a flat line with a constant stroke bends the wings instead of spinning the icon. */
+/*
+ * Flipping through a flat line with a constant stroke bends the wings instead of spinning the icon.
+ * It transitions a number, not `transform`: browsers move transform animations to the GPU, where the constant
+ * stroke of a nearly flat path needs a layer thousands of pixels tall and quick toggling freezes the page.
+ */
 .chevron path {
     vector-effect: non-scaling-stroke;
     transform-origin: 8px 8px;
-    transition: transform var(--slide-down-duration, 260ms) ease-in-out;
+    transform: scaleY(var(--chevron-flip));
+    transition: --chevron-flip var(--slide-down-duration, 260ms) ease-in-out;
 }
 
 .chevron[data-open='true'] path,
 details[open] > summary .chevron:not([data-open]) path {
-    transform: scaleY(-1);
+    --chevron-flip: -1;
 }
 
 /* Separate rule: browsers without :open would drop the whole selector list above. */
 select:open + .chevron:not([data-open]) path {
-    transform: scaleY(-1);
+    --chevron-flip: -1;
 }
 
 /* Select pickers appear instantly, so a slow start would read as a delay. */

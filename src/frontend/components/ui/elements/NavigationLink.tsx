@@ -4,7 +4,7 @@ import Link, { useLinkStatus } from 'next/link';
 import type { ComponentPropsWithoutRef } from 'react';
 import styles from './NavigationLink.module.css';
 
-interface NavigationLinkProps extends ComponentPropsWithoutRef<'a'> {
+export interface NavigationLinkProps extends ComponentPropsWithoutRef<'a'> {
     href: string;
     prefetch?: ComponentPropsWithoutRef<typeof Link>['prefetch'];
     showPending?: boolean;

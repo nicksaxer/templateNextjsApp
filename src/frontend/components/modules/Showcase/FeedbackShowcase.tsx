@@ -1,6 +1,7 @@
 'use client';
 
 import { type SubmitEvent, useEffect, useRef, useState } from 'react';
+import { faBoxOpen } from '@fortawesome/free-solid-svg-icons';
 import Card from '@frontend/components/ui/elements/Card';
 import Dialog from '@frontend/components/ui/elements/Dialog';
 import AlertBadge from '@frontend/components/ui/elements/AlertBadge';
@@ -12,7 +13,6 @@ import LoadingIndicator from '@frontend/components/ui/elements/LoadingIndicator'
 import Skeleton from '@frontend/components/ui/elements/Skeleton';
 import Progress from '@frontend/components/ui/elements/Progress';
 import HLine from '@frontend/components/ui/elements/HLine';
-import Icon from '@frontend/components/ui/elements/Icon';
 import ProfilePicture from '@frontend/components/ui/elements/ProfilePicture';
 import Button from '@frontend/components/ui/inputs/Button';
 import TextInput from '@frontend/components/ui/inputs/TextInput';
@@ -69,7 +69,7 @@ export default function FeedbackShowcase() {
                     <AlertBadge tone="info">Information message</AlertBadge>
                     <AlertBadge tone="success">Success message</AlertBadge>
                     <AlertBadge tone="warning">Warning message</AlertBadge>
-                    <AlertBadge tone="danger">Error message</AlertBadge>
+                    <AlertBadge tone="error">Error message</AlertBadge>
                     <h3>Alert modal</h3>
                     <TextInput label="Alert title" value={alertTitle} onChange={event => setAlertTitle(event.target.value)} />
                     <TextArea label="Alert content" value={alertContent} onChange={event => setAlertContent(event.target.value)} />
@@ -91,7 +91,7 @@ export default function FeedbackShowcase() {
                     </div>
                     <span role="status">{alertStatus}</span>
                     <h3>Badge</h3>
-                    <div className={styles.buttonRow}><Badge>Info</Badge><Badge tone="success">Success</Badge><Badge tone="warning">Warning</Badge><Badge tone="danger">Error</Badge></div>
+                    <div className={styles.buttonRow}><Badge>Info</Badge><Badge tone="success">Success</Badge><Badge tone="warning">Warning</Badge><Badge tone="error">Error</Badge></div>
                 </div>
                 <div className={styles.example}>
                     <h3>Skeleton & progress</h3>
@@ -117,7 +117,7 @@ export default function FeedbackShowcase() {
                                     if (await showConfirm('Remove item?', 'Remove the example item from this card.', 'Remove')) {setItems(0);}
                                 }}>Remove item</Button>
                             </div>
-                        ) : <EmptyState title="No items" icon={<Icon name="box-seam" />} action={<Button onClick={() => setItems(1)}>Add item</Button>}>Example empty state.</EmptyState>}
+                        ) : <EmptyState title="No items" icon={faBoxOpen} action={<Button onClick={() => setItems(1)}>Add item</Button>}>Example empty state.</EmptyState>}
                     </Card>
                     <h3>Dialog</h3>
                     <Button onClick={() => setDialogOpen(true)}>Open dialog</Button>

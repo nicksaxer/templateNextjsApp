@@ -2,7 +2,8 @@
 
 import Image, { type ImageProps } from 'next/image';
 import { useState } from 'react';
-import Icon from './Icon';
+import { faCircleUser } from '@fortawesome/free-solid-svg-icons';
+import { FontAwesomeIcon } from '@fortawesome/react-fontawesome';
 import cx from '@frontend/utils/classNames';
 import styles from './ProfilePicture.module.css';
 
@@ -18,7 +19,7 @@ export default function ProfilePicture({src, alt, size = 100, className, preload
     }
     return (
         <span className={cx(styles.fallback, className)} style={{width: size, height: size, fontSize: size}} role={alt ? 'img' : undefined} aria-label={alt || undefined} aria-hidden={alt ? undefined : true}>
-            <Icon name="person-circle" />
+            <FontAwesomeIcon icon={faCircleUser} aria-hidden="true" />
         </span>
     );
 }
