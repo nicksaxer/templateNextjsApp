@@ -31,6 +31,10 @@
     font-weight: 500;
 }
 
+.alert[data-type='grey'] {
+    --alert-color: var(--grey);
+}
+
 .alert[data-type='warning'] {
     --alert-color: var(--warning);
 }

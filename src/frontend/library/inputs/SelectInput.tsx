@@ -5,6 +5,7 @@ import Chevron from '@frontend/library/elements/Chevron';
 import Field, { type FieldOptions } from './Field';
 import describedBy from '@frontend/utils/ariaDescribedBy';
 import cx from '@frontend/utils/classNames';
+import useFieldValidation from '@frontend/utils/useFieldValidation';
 import styles from './SelectInput.module.css';
 
 interface SelectInputProps extends Omit<ComponentPropsWithoutRef<'select'>, 'multiple' | 'size' | 'value' | 'defaultValue'>, FieldOptions {
@@ -12,9 +13,11 @@ interface SelectInputProps extends Omit<ComponentPropsWithoutRef<'select'>, 'mul
     defaultValue?: string | number;
 }
 
-export default function SelectInput({label, grey, hint, error, id, className, children, value, defaultValue, ...props}: SelectInputProps) {
+export default function SelectInput({label, grey, hint, error, id, className, children, value, defaultValue, onChange, onInvalid, ...props}: SelectInputProps) {
     const generatedId = useId();
     const inputId = id ?? generatedId;
+    const {validationError, handleInvalid, handleChange} = useFieldValidation(label);
+    const shownError = validationError || error;
     const ref = useRef<HTMLSelectElement>(null);
 
     useLayoutEffect(() => {
@@ -26,8 +29,8 @@ export default function SelectInput({label, grey, hint, error, id, className, ch
     }, [children, value]);
 
     return (
-        <Field inputId={inputId} label={label} grey={grey} hint={hint} error={error} className={className}>
-            <select {...props} ref={ref} id={inputId} className={cx(styles.input, grey && styles.grey)} aria-invalid={error ? true : props['aria-invalid']} aria-describedby={describedBy(inputId, hint, error, props['aria-describedby'])} value={value} defaultValue={value === undefined ? defaultValue : undefined}>{children}</select>
+        <Field inputId={inputId} label={label} grey={grey} hint={hint} error={shownError} className={className}>
+            <select {...props} onChange={event => {onChange?.(event); handleChange(event);}} onInvalid={event => {onInvalid?.(event); handleInvalid(event);}} ref={ref} id={inputId} className={cx(styles.input, grey && styles.grey)} aria-invalid={shownError ? true : props['aria-invalid']} aria-describedby={describedBy(inputId, hint, shownError, props['aria-describedby'])} value={value} defaultValue={value === undefined ? defaultValue : undefined}>{children}</select>
             <Chevron className={cx(styles.chevron, grey && styles.grey)} />
         </Field>
     );

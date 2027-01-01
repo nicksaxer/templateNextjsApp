@@ -43,7 +43,7 @@
     transform-origin: center;
 }
 
-.icon[data-type='info'] .symbol {
+.icon:is([data-type='info'], [data-type='grey']) .symbol {
     animation: rise 450ms 200ms ease-out both;
 }
 

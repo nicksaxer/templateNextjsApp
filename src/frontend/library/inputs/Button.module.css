@@ -118,6 +118,10 @@
     flex-shrink: 0;
     --expand-x: 0px;
     --expand-y: 0px;
+}
+
+/* `:where` adds no specificity, so the variants below still win. */
+.button.iconOnly:where(:not(.filled)) {
     --btn-bg: rgb(from var(--primary) r g b / 0.3);
 }
 

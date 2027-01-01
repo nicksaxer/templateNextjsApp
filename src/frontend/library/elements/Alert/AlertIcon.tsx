@@ -16,7 +16,7 @@ export default function AlertIcon({type}: {type: Tone}) {
                     <path className={styles.stroke} d="M50 29 V55" pathLength="1" />
                     <circle className={styles.dot} cx="50" cy="68" r="3" fill="currentColor" stroke="none" />
                 </>}
-                {type === 'info' && <>
+                {(type === 'info' || type === 'grey') && <>
                     <circle className={styles.dot} cx="50" cy="31" r="3" fill="currentColor" stroke="none" />
                     <path className={styles.stroke} d="M50 44 V70" pathLength="1" />
                 </>}
