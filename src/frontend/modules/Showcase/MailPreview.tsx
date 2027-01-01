@@ -2,7 +2,7 @@
 
 import { useEffect, useRef, useState } from 'react';
 import type { RenderedMail } from '@backend/types';
-import Switch from '@frontend/components/ui/inputs/Switch';
+import Switch from '@frontend/library/inputs/Switch';
 import cx from '@frontend/utils/classNames';
 import styles from './MailPreview.module.css';
 

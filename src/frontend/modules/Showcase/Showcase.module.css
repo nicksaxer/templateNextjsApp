@@ -1,19 +1,3 @@
-.title {
-    font-size: 2rem;
-    margin: 0 0 1.5rem;
-}
-
-.section {
-    padding: 2rem 0;
-    border-bottom: 1px solid var(--border);
-    scroll-margin-top: 1rem;
-}
-
-.section > h2 {
-    font-size: 1.5rem;
-    margin: 0 0 1.5rem;
-}
-
 .examples {
     display: grid;
     grid-template-columns: repeat(2, minmax(0, 1fr));

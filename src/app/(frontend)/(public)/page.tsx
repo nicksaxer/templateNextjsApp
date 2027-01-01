@@ -1,24 +1,30 @@
-import { cookies } from 'next/headers';
 import { getShowcase } from '@backend/queries/example';
-import { getTheme } from '@frontend/utils/prefs';
-import Container from '@frontend/components/layout/Container';
-import InputsShowcase from '@frontend/components/modules/Showcase/InputsShowcase';
-import FeedbackShowcase from '@frontend/components/modules/Showcase/FeedbackShowcase';
-import MotionShowcase from '@frontend/components/modules/Showcase/MotionShowcase';
-import AppearanceExamples from '@frontend/components/modules/Showcase/AppearanceExamples';
-import ProjectForm from '@frontend/components/modules/Showcase/ProjectForm';
-import MailGallery from '@frontend/components/modules/Showcase/MailGallery';
-import styles from '@frontend/components/modules/Showcase/Showcase.module.css';
+import Container from '@frontend/layout/Container';
+import { AppearanceExamples, ButtonsShowcase, FeedbackShowcase, InputsShowcase, MailGallery, MotionShowcase, ProjectForm } from '@frontend/modules/Showcase';
+import styles from './page.module.css';
 
 export default async function HomePage() {
-    const [{plans, mails}, cookieStore] = await Promise.all([getShowcase(), cookies()]);
+    const {plans, mails} = await getShowcase();
     return (
         <Container>
             <h1 className={styles.title}>Component library</h1>
-            <AppearanceExamples initialTheme={getTheme(cookieStore.get('theme')?.value)} />
-            <InputsShowcase />
-            <FeedbackShowcase />
-            <MotionShowcase />
+            <AppearanceExamples />
+            <section id="buttons" className={styles.section}>
+                <h2>Buttons</h2>
+                <ButtonsShowcase />
+            </section>
+            <section id="inputs" className={styles.section}>
+                <h2>Inputs</h2>
+                <InputsShowcase />
+            </section>
+            <section id="feedback" className={styles.section}>
+                <h2>UI elements</h2>
+                <FeedbackShowcase />
+            </section>
+            <section id="motion" className={styles.section}>
+                <h2>Animations & interactions</h2>
+                <MotionShowcase />
+            </section>
             <section id="server-example" className={styles.section}>
                 <h2>Form validation</h2>
                 <ProjectForm plans={plans} />

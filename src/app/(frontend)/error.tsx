@@ -1,9 +1,9 @@
 'use client';
 
 import { faCloudRain } from '@fortawesome/free-solid-svg-icons';
-import Container from '@frontend/components/layout/Container';
-import EmptyState from '@frontend/components/ui/elements/EmptyState';
-import Button from '@frontend/components/ui/inputs/Button';
+import Container from '@frontend/layout/Container';
+import EmptyState from '@frontend/library/elements/EmptyState';
+import Button from '@frontend/library/inputs/Button';
 
 export default function ErrorPage({reset}: {error: Error & {digest?: string}; reset: () => void}) {
     return (

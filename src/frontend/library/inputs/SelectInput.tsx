@@ -1,7 +1,7 @@
 'use client';
 
 import { type ComponentPropsWithoutRef, useId, useLayoutEffect, useRef } from 'react';
-import Chevron from '@frontend/components/ui/elements/Chevron';
+import Chevron from '@frontend/library/elements/Chevron';
 import Field, { type FieldOptions } from './Field';
 import describedBy from '@frontend/utils/ariaDescribedBy';
 import cx from '@frontend/utils/classNames';

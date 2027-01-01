@@ -15,6 +15,15 @@ Read `docs/architecture.md` before changing structure, data flow, or server/clie
 - Prefer native HTML controls and behavior.
 - Comment non-obvious intent and tradeoffs, not what the code does.
 
+## Where code goes
+
+- `src/app/**/page.tsx`: assembles the page from modules and library components directly in its default export, and calls the queries for its data. Never create a module that is a whole page (no `modules/Profile/Profile.tsx` that `page.tsx` only wraps).
+- `src/frontend/modules`: one complete feature each (e.g. `ProjectForm` and `MailGallery` in `Showcase`), which gets its data as props.
+- `src/frontend/library`: reusable `inputs`, `elements`, and `animations`. Look here before building a new component.
+- `src/frontend/layout`: container, footer. `src/frontend/utils`: browser-safe helpers and hooks.
+- `src/backend`: reads go in `04_queries`, mutations in `05_actions`, business logic and persistence in `03_services`. Config, types, models, utils, and mail templates have their own numbered folders.
+- Follow "Pages and modules" in `docs/architecture.md`; `src/app/(frontend)/(public)/page.tsx` is a good example.
+
 ## Scope and working approach
 
 - Unless explicitly instructed to work directly on the current branch, immediately enter an isolated Git worktree on a new descriptive branch (e.g., `claude/<short-name>` or `codex/<short-name>`) off `main` before making any edits, keeping the main working directory untouched.
@@ -29,7 +38,7 @@ Read `docs/architecture.md` before changing structure, data flow, or server/clie
 ## UI
 
 - Keep the look: Rubik, the original palette variables, accent borders, 2px or 3px borders where visually possible and appealing, moving input labels, button hover styles, the number stepper, themed native selects, compact switches. Don't swap in a new design system.
-- Every styled component gets an adjacent, same-named CSS Module. Shared values come from tokens in `globals.css`.
+- Every styled component gets an adjacent, same-named CSS Module. `page.module.css` is for a page's arrangement. Shared values come from tokens in `globals.css`.
 - Use `showAlert`/`showConfirm` for notices and confirmations, and `Dialog` for modal forms.
 - Icons are Font Awesome definitions passed as `icon={faName}`. Use `Button` for actions and `LinkButton` for navigation.
 - Status variants use the shared `Tone` (`info`, `success`, `warning`, `error`); `danger` is only for destructive buttons.
@@ -39,7 +48,9 @@ Read `docs/architecture.md` before changing structure, data flow, or server/clie
 
 - Config with credentials, models, services, queries, and server utils are `server-only`. Client Components import only types and Server Actions.
 - Server Components by default; Client Components only for browser APIs, events, or interactive state.
-- Read through queries/services directly; never fetch the app's own API.
+- Pages read through queries (or a service when there is no query), never models or the database, and never fetch the app's own API.
+- Never read request data or uncached data at the top of a layout. A page may await its query at the top when nearly all of its content needs it, with a `loading.tsx` beside it unless the data is cached with `'use cache'`; otherwise read the data in a component inside `<Suspense>`.
+- Switching between pages must feel like an app, without loading again. Queries for data that is the same for everyone use `'use cache'` with `cacheLife`. Queries for the signed-in user's data use `'use cache: private'` with `cacheLife({stale: 5 * 60})`, and actions that change it call `refresh()`. See "Caching and navigation" in `docs/architecture.md`.
 - Server Actions for UI mutations; Route Handlers only when an HTTP interface is needed.
 - Don't swallow framework control flow such as `redirect()` in `try`/`catch`.
 - After mutations, revalidate affected server data and sync client state.

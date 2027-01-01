@@ -3,13 +3,13 @@
 import { useActionState, useEffect, useRef, useState } from 'react';
 import { previewProjectAction } from '@backend/actions/example/project.actions';
 import type { ExamplePlan } from '@backend/types';
-import TextInput from '@frontend/components/ui/inputs/TextInput';
-import NumberInput from '@frontend/components/ui/inputs/NumberInput';
-import SelectInput from '@frontend/components/ui/inputs/SelectInput';
-import TextArea from '@frontend/components/ui/inputs/TextArea';
-import Switch from '@frontend/components/ui/inputs/Switch';
-import Button from '@frontend/components/ui/inputs/Button';
-import ErrorMessage from '@frontend/components/ui/elements/ErrorMessage';
+import TextInput from '@frontend/library/inputs/TextInput';
+import NumberInput from '@frontend/library/inputs/NumberInput';
+import SelectInput from '@frontend/library/inputs/SelectInput';
+import TextArea from '@frontend/library/inputs/TextArea';
+import Switch from '@frontend/library/inputs/Switch';
+import Button from '@frontend/library/inputs/Button';
+import ErrorMessage from '@frontend/library/elements/ErrorMessage';
 import { formatCurrency } from '@frontend/utils/format';
 import MailPreview from './MailPreview';
 import styles from './ProjectForm.module.css';
@@ -20,8 +20,14 @@ export default function ProjectForm({plans}: {plans: ExamplePlan[]}) {
     const [plan, setPlan] = useState('studio');
     const [seats, setSeats] = useState('3');
     const resultRef = useRef<HTMLDivElement>(null);
+    const focusedState = useRef(state);
     const errors = state && !state.success ? state.fieldErrors : undefined;
-    useEffect(() => {if (state) {resultRef.current?.focus({preventScroll: true});}}, [state]);
+    useEffect(() => {
+        // Effects also run when returning to this page, which must not move the focus.
+        if (!state || state === focusedState.current) {return;}
+        focusedState.current = state;
+        resultRef.current?.focus({preventScroll: true});
+    }, [state]);
     return (
         <div className={styles.twoColumns}>
             <form action={action} noValidate className={styles.stack}>

@@ -3,8 +3,8 @@
 import { type ReactNode, useId, useLayoutEffect, useRef, useSyncExternalStore } from 'react';
 import { faXmark } from '@fortawesome/free-solid-svg-icons';
 import AlertIcon from './AlertIcon';
-import type { Tone } from '@frontend/components/ui/elements/AlertBadge';
-import Button from '@frontend/components/ui/inputs/Button';
+import type { Tone } from '@frontend/library/elements/AlertBadge';
+import Button from '@frontend/library/inputs/Button';
 import styles from './Alert.module.css';
 
 interface AlertRequest {

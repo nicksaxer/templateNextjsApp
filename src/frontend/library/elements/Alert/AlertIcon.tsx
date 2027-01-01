@@ -1,4 +1,4 @@
-import type { Tone } from '@frontend/components/ui/elements/AlertBadge';
+import type { Tone } from '@frontend/library/elements/AlertBadge';
 import styles from './AlertIcon.module.css';
 
 export default function AlertIcon({type}: {type: Tone}) {
