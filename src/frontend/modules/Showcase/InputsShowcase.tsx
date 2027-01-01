@@ -2,14 +2,14 @@
 
 import { useState } from 'react';
 import { faArrowDown, faImage, faTrashCan } from '@fortawesome/free-solid-svg-icons';
-import Button from '@frontend/components/ui/inputs/Button';
-import LinkButton from '@frontend/components/ui/inputs/LinkButton';
-import TextInput from '@frontend/components/ui/inputs/TextInput';
-import NumberInput from '@frontend/components/ui/inputs/NumberInput';
-import SelectInput from '@frontend/components/ui/inputs/SelectInput';
-import TextArea from '@frontend/components/ui/inputs/TextArea';
-import Switch from '@frontend/components/ui/inputs/Switch';
-import Checkbox from '@frontend/components/ui/inputs/Checkbox';
+import Button from '@frontend/library/inputs/Button';
+import LinkButton from '@frontend/library/inputs/LinkButton';
+import TextInput from '@frontend/library/inputs/TextInput';
+import NumberInput from '@frontend/library/inputs/NumberInput';
+import SelectInput from '@frontend/library/inputs/SelectInput';
+import TextArea from '@frontend/library/inputs/TextArea';
+import Switch from '@frontend/library/inputs/Switch';
+import Checkbox from '@frontend/library/inputs/Checkbox';
 import styles from './Showcase.module.css';
 import inputStyles from './InputsShowcase.module.css';
 

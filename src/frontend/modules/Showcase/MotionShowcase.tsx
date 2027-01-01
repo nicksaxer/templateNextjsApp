@@ -1,13 +1,13 @@
 'use client';
 
 import { useState } from 'react';
-import Accordion from '@frontend/components/ui/elements/Accordion';
-import Chevron from '@frontend/components/ui/elements/Chevron';
-import Tabs, { Tab } from '@frontend/components/ui/elements/Tabs';
-import SlideDown from '@frontend/components/ui/animations/SlideDown';
-import FadeIn from '@frontend/components/ui/animations/FadeIn';
-import Button from '@frontend/components/ui/inputs/Button';
-import TextInput from '@frontend/components/ui/inputs/TextInput';
+import Accordion from '@frontend/library/elements/Accordion';
+import Chevron from '@frontend/library/elements/Chevron';
+import Tabs, { Tab } from '@frontend/library/elements/Tabs';
+import SlideDown from '@frontend/library/animations/SlideDown';
+import FadeIn from '@frontend/library/animations/FadeIn';
+import Button from '@frontend/library/inputs/Button';
+import TextInput from '@frontend/library/inputs/TextInput';
 import styles from './Showcase.module.css';
 import motionStyles from './MotionShowcase.module.css';
 

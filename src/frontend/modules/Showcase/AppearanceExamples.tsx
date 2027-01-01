@@ -1,8 +1,8 @@
 'use client';
 
 import { useState } from 'react';
-import Button from '@frontend/components/ui/inputs/Button';
-import Switch from '@frontend/components/ui/inputs/Switch';
+import Button from '@frontend/library/inputs/Button';
+import Switch from '@frontend/library/inputs/Switch';
 import { setTheme, type Theme } from '@frontend/utils/prefs';
 import styles from './Showcase.module.css';
 

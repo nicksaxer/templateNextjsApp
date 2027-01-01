@@ -1,7 +1,7 @@
 import { faSignsPost } from '@fortawesome/free-solid-svg-icons';
-import Container from '@frontend/components/layout/Container';
-import EmptyState from '@frontend/components/ui/elements/EmptyState';
-import LinkButton from '@frontend/components/ui/inputs/LinkButton';
+import Container from '@frontend/layout/Container';
+import EmptyState from '@frontend/library/elements/EmptyState';
+import LinkButton from '@frontend/library/inputs/LinkButton';
 
 export default function NotFound() {
     return (
