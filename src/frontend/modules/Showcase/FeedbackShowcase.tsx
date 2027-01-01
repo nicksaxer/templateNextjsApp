@@ -48,93 +48,90 @@ export default function FeedbackShowcase() {
         setDialogOpen(false);
     }
     return (
-        <section id="feedback" className={styles.section}>
-            <h2>UI elements</h2>
-            <div className={styles.examples}>
-                <div className={styles.example}>
-                    <h3>InfoBox</h3>
-                    <span>Hover or focus the icon <InfoBox>Example information tooltip.</InfoBox></span>
-                    <h3>ErrorMessage</h3>
-                    <ErrorMessage>Example error message.</ErrorMessage>
-                    <h3>LoadingIndicator</h3>
-                    <LoadingIndicator compact delay={false} />
-                    <Button simple disabled={loading} onClick={reload}>Try loading</Button>
-                    {loading && <LoadingIndicator compact label="Loading example" delay={false} />}
-                    {loaded && <p role="status">Loading complete.</p>}
-                    <h3>HLine</h3>
-                    <HLine>Divider label</HLine>
-                </div>
-                <div className={styles.example}>
-                    <h3>Alert badge</h3>
-                    <AlertBadge tone="info">Information message</AlertBadge>
-                    <AlertBadge tone="success">Success message</AlertBadge>
-                    <AlertBadge tone="warning">Warning message</AlertBadge>
-                    <AlertBadge tone="error">Error message</AlertBadge>
-                    <h3>Alert modal</h3>
-                    <TextInput label="Alert title" value={alertTitle} onChange={event => setAlertTitle(event.target.value)} />
-                    <TextArea label="Alert content" value={alertContent} onChange={event => setAlertContent(event.target.value)} />
-                    <div className={styles.buttonRow}>
-                        {(['info', 'warning', 'error', 'success'] as const).map(type => (
-                            <Button key={type} onClick={async () => {
-                                setAlertStatus('');
-                                await showAlert(type, alertTitle, alertContent);
-                                setAlertStatus(`${type[0].toUpperCase()}${type.slice(1)} alert dismissed.`);
-                            }}>Show {type} alert</Button>
-                        ))}
-                        <Button simple onClick={async () => {
+        <div className={styles.examples}>
+            <div className={styles.example}>
+                <h3>InfoBox</h3>
+                <span>Hover or focus the icon <InfoBox>Example information tooltip.</InfoBox></span>
+                <h3>ErrorMessage</h3>
+                <ErrorMessage>Example error message.</ErrorMessage>
+                <h3>LoadingIndicator</h3>
+                <LoadingIndicator compact delay={false} />
+                <Button simple disabled={loading} onClick={reload}>Try loading</Button>
+                {loading && <LoadingIndicator compact label="Loading example" delay={false} />}
+                {loaded && <p role="status">Loading complete.</p>}
+                <h3>HLine</h3>
+                <HLine>Divider label</HLine>
+            </div>
+            <div className={styles.example}>
+                <h3>Alert badge</h3>
+                <AlertBadge tone="info">Information message</AlertBadge>
+                <AlertBadge tone="success">Success message</AlertBadge>
+                <AlertBadge tone="warning">Warning message</AlertBadge>
+                <AlertBadge tone="error">Error message</AlertBadge>
+                <h3>Alert modal</h3>
+                <TextInput label="Alert title" value={alertTitle} onChange={event => setAlertTitle(event.target.value)} />
+                <TextArea label="Alert content" value={alertContent} onChange={event => setAlertContent(event.target.value)} />
+                <div className={styles.buttonRow}>
+                    {(['info', 'warning', 'error', 'success'] as const).map(type => (
+                        <Button key={type} onClick={async () => {
                             setAlertStatus('');
-                            const first = showAlert('info', 'First alert', 'First queued message.');
-                            const second = showAlert('success', 'Second alert', 'Second queued message.');
-                            await Promise.all([first, second]);
-                            setAlertStatus('Both alerts dismissed.');
-                        }}>Show queued alerts</Button>
-                    </div>
-                    <span role="status">{alertStatus}</span>
-                    <h3>Badge</h3>
-                    <div className={styles.buttonRow}><Badge>Info</Badge><Badge tone="success">Success</Badge><Badge tone="warning">Warning</Badge><Badge tone="error">Error</Badge></div>
+                            await showAlert(type, alertTitle, alertContent);
+                            setAlertStatus(`${type[0].toUpperCase()}${type.slice(1)} alert dismissed.`);
+                        }}>Show {type} alert</Button>
+                    ))}
+                    <Button simple onClick={async () => {
+                        setAlertStatus('');
+                        const first = showAlert('info', 'First alert', 'First queued message.');
+                        const second = showAlert('success', 'Second alert', 'Second queued message.');
+                        await Promise.all([first, second]);
+                        setAlertStatus('Both alerts dismissed.');
+                    }}>Show queued alerts</Button>
                 </div>
-                <div className={styles.example}>
-                    <h3>Skeleton & progress</h3>
-                    <Skeleton lines={3} />
-                    <Progress label="Example progress" value={progress} />
-                    <label>Progress value <input aria-label="Progress value" type="range" min="0" max="100" value={progress} onChange={event => setProgress(Number(event.target.value))} /></label>
-                    <h3>Formatting</h3>
-                    <p>{formatCurrency(1234.5)}</p>
-                    <p>{formatDate('2026-01-15T12:00:00.000Z')}</p>
-                    <h3>ProfilePicture</h3>
-                    <div className={styles.row}>
-                        <ProfilePicture src="/favicon.ico" alt="Template icon" size={48} />
-                        <ProfilePicture alt="Default profile picture" size={48} />
-                    </div>
-                </div>
-                <div className={styles.example}>
-                    <h3>Card & empty state</h3>
-                    <Card title="Example card">
-                        {items ? (
-                            <div className={styles.row}>
-                                <span>Example item</span>
-                                <Button simple onClick={async () => {
-                                    if (await showConfirm('Remove item?', 'Remove the example item from this card.', 'Remove')) {setItems(0);}
-                                }}>Remove item</Button>
-                            </div>
-                        ) : <EmptyState title="No items" icon={faBoxOpen} action={<Button onClick={() => setItems(1)}>Add item</Button>}>Example empty state.</EmptyState>}
-                    </Card>
-                    <h3>Dialog</h3>
-                    <Button onClick={() => setDialogOpen(true)}>Open dialog</Button>
-                    <p role="status">{dialogName ? `Saved name: ${dialogName}` : 'No name saved yet.'}</p>
-                    {dialogOpen && (
-                        <Dialog title="Example dialog" onClose={() => setDialogOpen(false)}>
-                            <form onSubmit={saveDialog} className={styles.dialogForm}>
-                                <TextInput label="Name" name="name" defaultValue={dialogName} required />
-                                <div className={styles.buttonRow}>
-                                    <Button simple type="submit" filled>Save</Button>
-                                    <Button simple onClick={() => setDialogOpen(false)}>Cancel</Button>
-                                </div>
-                            </form>
-                        </Dialog>
-                    )}
+                <span role="status">{alertStatus}</span>
+                <h3>Badge</h3>
+                <div className={styles.buttonRow}><Badge>Info</Badge><Badge tone="success">Success</Badge><Badge tone="warning">Warning</Badge><Badge tone="error">Error</Badge></div>
+            </div>
+            <div className={styles.example}>
+                <h3>Skeleton & progress</h3>
+                <Skeleton lines={3} />
+                <Progress label="Example progress" value={progress} />
+                <label>Progress value <input aria-label="Progress value" type="range" min="0" max="100" value={progress} onChange={event => setProgress(Number(event.target.value))} /></label>
+                <h3>Formatting</h3>
+                <p>{formatCurrency(1234.5)}</p>
+                <p>{formatDate('2026-01-15T12:00:00.000Z')}</p>
+                <h3>ProfilePicture</h3>
+                <div className={styles.row}>
+                    <ProfilePicture src="/favicon.ico" alt="Template icon" size={48} />
+                    <ProfilePicture alt="Default profile picture" size={48} />
                 </div>
             </div>
-        </section>
+            <div className={styles.example}>
+                <h3>Card & empty state</h3>
+                <Card title="Example card">
+                    {items ? (
+                        <div className={styles.row}>
+                            <span>Example item</span>
+                            <Button simple onClick={async () => {
+                                if (await showConfirm('Remove item?', 'Remove the example item from this card.', 'Remove')) {setItems(0);}
+                            }}>Remove item</Button>
+                        </div>
+                    ) : <EmptyState title="No items" icon={faBoxOpen} action={<Button onClick={() => setItems(1)}>Add item</Button>}>Example empty state.</EmptyState>}
+                </Card>
+                <h3>Dialog</h3>
+                <Button onClick={() => setDialogOpen(true)}>Open dialog</Button>
+                <p role="status">{dialogName ? `Saved name: ${dialogName}` : 'No name saved yet.'}</p>
+                {dialogOpen && (
+                    <Dialog title="Example dialog" onClose={() => setDialogOpen(false)}>
+                        <form onSubmit={saveDialog} className={styles.dialogForm}>
+                            <TextInput label="Name" name="name" defaultValue={dialogName} required />
+                            <div className={styles.buttonRow}>
+                                <Button simple type="submit" filled>Save</Button>
+                                <Button simple onClick={() => setDialogOpen(false)}>Cancel</Button>
+                            </div>
+                        </form>
+                    </Dialog>
+                )}
+            </div>
+        </div>
     );
 }
