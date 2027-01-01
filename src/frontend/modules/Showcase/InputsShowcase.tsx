@@ -8,14 +8,16 @@ import SelectInput from '@frontend/library/inputs/SelectInput';
 import TextArea from '@frontend/library/inputs/TextArea';
 import Switch from '@frontend/library/inputs/Switch';
 import Checkbox from '@frontend/library/inputs/Checkbox';
+import CodeInput from '@frontend/library/inputs/CodeInput';
 import styles from './Showcase.module.css';
 import inputStyles from './InputsShowcase.module.css';
 
 export default function InputsShowcase() {
     const [enabled, setEnabled] = useState(true);
     const [selection, setSelection] = useState('second');
+    const [code, setCode] = useState('');
     return (
-        <form onSubmit={event => event.preventDefault()} onReset={() => {setEnabled(true); setSelection('second');}}>
+        <form onSubmit={event => event.preventDefault()} onReset={() => {setEnabled(true); setSelection('second'); setCode('');}}>
             <div className={styles.examples}>
                 <div className={styles.example}>
                     <h3>TextInput</h3>
@@ -76,6 +78,8 @@ export default function InputsShowcase() {
                     <TextArea label="Multiline text" name="notes" placeholder="Type a few lines" />
                     <TextArea label="Grey multiline text" name="greyNotes" placeholder="Type a few lines" grey />
                     <TextArea label="Textarea with error" error="Example validation message." />
+                    <h3>CodeInput</h3>
+                    <CodeInput value={code} onChange={setCode} aria-label="Example code" />
                 </div>
             </div>
             <Button type="reset" simple>Reset inputs</Button>

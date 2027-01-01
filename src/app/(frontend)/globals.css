@@ -4,11 +4,10 @@
     --grey: #a3a3a3;
     --border: #313131;
 
-    --blackaccent: color-mix(in srgb, var(--accent), black 95%);
-    --darkaccent: color-mix(in srgb, var(--accent), black 90%);
-    --mediumaccent: color-mix(in srgb, var(--accent), black 70%);
-    --accent: color-mix(in srgb, var(--brightaccent), black 20%);
-    --brightaccent: #ff49d1;
+    --blackaccent: color-mix(in srgb, var(--primary), black 95%);
+    --darkaccent: color-mix(in srgb, var(--primary), black 90%);
+    --mediumaccent: color-mix(in srgb, var(--primary), black 70%);
+    --primary: #cc3aa7;
     --lightred: #ff000031;
     --error: #ff0000;
     --darkred: #770000;
@@ -37,10 +36,10 @@
     --border: #dfdfdf;
     --success: #00d81d;
 
-    --button-background: rgb(from var(--accent) r g b / 0.1);
+    --button-background: rgb(from var(--primary) r g b / 0.1);
     --surface: #ffffff;
-    --menu: rgb(from var(--accent) r g b / 0.1);
-    --menu-button: rgb(from var(--accent) r g b / 0.3);
+    --menu: rgb(from var(--primary) r g b / 0.1);
+    --menu-button: rgb(from var(--primary) r g b / 0.3);
 
     color-scheme: light;
 }
@@ -129,7 +128,7 @@ kbd {
 }
 
 :focus-visible {
-    outline: 2px solid var(--accent);
+    outline: 2px solid var(--primary);
     outline-offset: 4px;
 }
 
@@ -153,8 +152,7 @@ kbd {
 }
 
 :root[data-palette='guildmarket'] {
-    --brightaccent: #00e4ff;
-    --accent: #0096a8;
+    --primary: #0096a8;
     --blackaccent: #080e13;
     --darkaccent: #111e27;
     --mediumaccent: #172b3a;
@@ -174,7 +172,7 @@ kbd {
 }
 
 input[type='range'] {
-    accent-color: var(--accent);
+    accent-color: var(--primary);
     max-width: 100%;
 }
 

@@ -24,7 +24,7 @@ export function ButtonContent({icon, iconOnly, pending, children}: {icon?: IconD
     return (
         <>
             {pending ? <span className={styles.pending}><FontAwesomeIcon icon={faCircleNotch} aria-hidden="true" /></span> : icon && <FontAwesomeIcon icon={icon} className={styles.icon} aria-hidden="true" />}
-            {iconOnly ? children : <span>{children}</span>}
+            {iconOnly ? children : <span className={styles.children}>{children}</span>}
         </>
     );
 }

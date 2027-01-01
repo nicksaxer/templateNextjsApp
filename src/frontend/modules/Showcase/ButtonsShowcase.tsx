@@ -3,6 +3,7 @@
 import { useState } from 'react';
 import { faArrowDown, faImage, faTrashCan } from '@fortawesome/free-solid-svg-icons';
 import Button from '@frontend/library/inputs/Button';
+import CopyButton from '@frontend/library/inputs/CopyButton';
 import LinkButton from '@frontend/library/inputs/LinkButton';
 import styles from './Showcase.module.css';
 
@@ -25,6 +26,7 @@ export default function ButtonsShowcase() {
                 <LinkButton href="#inputs" icon={faArrowDown}>Link button</LinkButton>
                 <Button disabled>Disabled</Button>
                 <Button pending>Loading...</Button>
+                <CopyButton text="Example text" />
             </div>
             <p role="status">Clicked {clicks} times</p>
         </>

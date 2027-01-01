@@ -1,5 +1,5 @@
 .alert {
-    --alert-color: var(--accent);
+    --alert-color: var(--primary);
     padding: 0;
     border: 2px solid var(--border);
     border-radius: 0.5em;
@@ -29,6 +29,10 @@
     margin: 0.5em 0 0 0;
     font-size: 1.25rem;
     font-weight: 500;
+}
+
+.alert[data-type='grey'] {
+    --alert-color: var(--grey);
 }
 
 .alert[data-type='warning'] {

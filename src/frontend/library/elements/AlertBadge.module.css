@@ -14,7 +14,11 @@
 }
 
 .alert[data-tone='info'] {
-    --tone: var(--accent);
+    --tone: var(--primary);
+}
+
+.alert[data-tone='grey'] {
+    --tone: var(--grey);
 }
 
 .alert[data-tone='success'] {

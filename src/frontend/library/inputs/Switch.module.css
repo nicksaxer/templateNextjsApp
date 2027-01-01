@@ -54,7 +54,7 @@
 }
 
 .switch input:checked + .track {
-    background: var(--accent);
+    background: var(--primary);
 }
 
 .switch input:checked + .track::before {
@@ -67,12 +67,8 @@
         translate var(--switch-hover);
 }
 
-.switch:hover input:not(:disabled) + .track {
+.switch:hover input:not(:disabled):not(:checked) + .track {
     background: color-mix(in srgb, var(--grey), var(--foreground) 20%);
-}
-
-.switch:hover input:not(:disabled):checked + .track {
-    background: color-mix(in srgb, var(--accent), var(--brightaccent) 50%);
 }
 
 /* Hover and press stretch the knob toward the center with GPU-friendly scale and translate, separate from the slide. */
@@ -95,6 +91,6 @@
 }
 
 .switch input:focus-visible + .track {
-    outline: 2px solid var(--accent);
+    outline: 2px solid var(--primary);
     outline-offset: 4px;
 }
