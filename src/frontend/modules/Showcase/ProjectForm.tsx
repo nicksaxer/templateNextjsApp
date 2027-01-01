@@ -20,8 +20,14 @@ export default function ProjectForm({plans}: {plans: ExamplePlan[]}) {
     const [plan, setPlan] = useState('studio');
     const [seats, setSeats] = useState('3');
     const resultRef = useRef<HTMLDivElement>(null);
+    const focusedState = useRef(state);
     const errors = state && !state.success ? state.fieldErrors : undefined;
-    useEffect(() => {if (state) {resultRef.current?.focus({preventScroll: true});}}, [state]);
+    useEffect(() => {
+        // Effects also run when returning to this page, which must not move the focus.
+        if (!state || state === focusedState.current) {return;}
+        focusedState.current = state;
+        resultRef.current?.focus({preventScroll: true});
+    }, [state]);
     return (
         <div className={styles.twoColumns}>
             <form action={action} noValidate className={styles.stack}>

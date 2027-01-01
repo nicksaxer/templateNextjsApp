@@ -49,8 +49,8 @@ Read `docs/architecture.md` before changing structure, data flow, or server/clie
 - Config with credentials, models, services, queries, and server utils are `server-only`. Client Components import only types and Server Actions.
 - Server Components by default; Client Components only for browser APIs, events, or interactive state.
 - Pages read through queries (or a service when there is no query), never models or the database, and never fetch the app's own API.
-- Never read request data or uncached data at the top of a layout; the theme cookie in the root layout is the only exception. A page may await its query at the top when nearly all of its content needs it; otherwise read the data in a component inside `<Suspense>`.
-- Switching between pages must feel like an app. Every page that reads request data gets a `loading.tsx` in its own folder; a shared one higher up isn't shown between two pages below it.
+- Never read request data or uncached data at the top of a layout. A page may await its query at the top when nearly all of its content needs it, with a `loading.tsx` beside it unless the data is cached with `'use cache'`; otherwise read the data in a component inside `<Suspense>`.
+- Switching between pages must feel like an app, without loading again. Queries for data that is the same for everyone use `'use cache'` with `cacheLife`. Queries for the signed-in user's data use `'use cache: private'` with `cacheLife({stale: 5 * 60})`, and actions that change it call `refresh()`. See "Caching and navigation" in `docs/architecture.md`.
 - Server Actions for UI mutations; Route Handlers only when an HTTP interface is needed.
 - Don't swallow framework control flow such as `redirect()` in `try`/`catch`.
 - After mutations, revalidate affected server data and sync client state.
