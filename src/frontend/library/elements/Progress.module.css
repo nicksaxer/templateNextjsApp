@@ -23,11 +23,11 @@
 }
 
 .progress progress::-webkit-progress-value {
-    background: var(--accent);
+    background: var(--primary);
     border-radius: 999px;
 }
 
 .progress progress::-moz-progress-bar {
-    background: var(--accent);
+    background: var(--primary);
     border-radius: 999px;
 }

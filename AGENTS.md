@@ -41,7 +41,7 @@ Read `docs/architecture.md` before changing structure, data flow, or server/clie
 - Every styled component gets an adjacent, same-named CSS Module. `page.module.css` is for a page's arrangement. Shared values come from tokens in `globals.css`.
 - Use `showAlert`/`showConfirm` for notices and confirmations, and `Dialog` for modal forms.
 - Icons are Font Awesome definitions passed as `icon={faName}`. Use `Button` for actions and `LinkButton` for navigation.
-- Status variants use the shared `Tone` (`info`, `success`, `warning`, `error`); `danger` is only for destructive buttons.
+- Status variants use the shared `Tone` (`info`, `grey`, `success`, `warning`, `error`); `danger` is only for destructive buttons.
 - Gallery-only examples live in `modules/Showcase`.
 
 ## Server

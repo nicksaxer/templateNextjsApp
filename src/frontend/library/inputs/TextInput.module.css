@@ -11,13 +11,20 @@
     position: absolute;
     display: flex;
     align-items: center;
-    height: 100%;
-    top: 0;
+    height: fit-content;
+    top: 50%;
+    transform: translateY(-50%);
     right: 0.7em;
+    border-radius: 7px;
 }
 
 .passwordToggle > svg {
-    color: var(--accent);
+    color: var(--primary);
+    transition: 0.2s;
+}
+
+.passwordToggle.error > svg {
+    color: var(--error);
     transition: 0.2s;
 }
 

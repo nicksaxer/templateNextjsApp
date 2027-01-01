@@ -14,7 +14,7 @@
 }
 
 .icon {
-    color: var(--accent);
+    color: var(--primary);
     font-size: 2rem;
     animation: spin 0.8s linear infinite;
 }

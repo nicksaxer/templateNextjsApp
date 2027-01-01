@@ -3,7 +3,7 @@
     width: 100%;
     min-width: 0;
     padding: 0.6em 2.5em 0.6em 1em;
-    border: 2px solid var(--accent);
+    border: 2px solid var(--primary);
     border-radius: 0.5em;
     background: var(--background);
     color: var(--foreground);
@@ -13,7 +13,7 @@
 }
 
 .grey {
-    --accent: var(--grey);
+    --primary: var(--grey);
 }
 
 .input.grey {
@@ -22,7 +22,7 @@
 
 .input:hover,
 .input:focus {
-    background: color-mix(in srgb, var(--accent), var(--background) 90%);
+    background: color-mix(in srgb, var(--primary), var(--background) 90%);
 }
 
 .input:is([aria-invalid='true'], :user-invalid) {
@@ -39,7 +39,7 @@
     top: 50%;
     inset-inline-end: 1em;
     translate: 0 -50%;
-    color: var(--accent);
+    color: var(--primary);
     pointer-events: none;
 }
 
@@ -80,7 +80,7 @@
     }
 
     .input option:hover, .input option:focus {
-        background: color-mix(in srgb, var(--accent), var(--surface) 82%);
+        background: color-mix(in srgb, var(--primary), var(--surface) 82%);
     }
 
     .input option:checked {

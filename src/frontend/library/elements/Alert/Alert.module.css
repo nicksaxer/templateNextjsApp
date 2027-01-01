@@ -1,5 +1,5 @@
 .alert {
-    --alert-color: var(--accent);
+    --alert-color: var(--primary);
     padding: 0;
     border: 2px solid var(--border);
     border-radius: 0.5em;

@@ -1,0 +1,51 @@
+.wrapper {
+    position: relative;
+    width: 100%;
+    max-width: 290px;
+}
+
+.input {
+    position: absolute;
+    inset: 0;
+    z-index: 1;
+    width: 100%;
+    height: 100%;
+    background: transparent;
+    color: transparent;
+    caret-color: transparent;
+    border: 0;
+    padding: 0;
+    /* iOS zooms into inputs with smaller text. */
+    font-size: 16px;
+}
+
+/* The highlighted box shows the focus instead. */
+.input:focus-visible {
+    outline: none;
+}
+
+.boxes {
+    display: grid;
+    gap: 10px;
+}
+
+.box {
+    height: 56px;
+    border-radius: 10px;
+    background: var(--button-background);
+    color: var(--primary);
+    font: bold 2rem monospace;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    border: 2px solid transparent;
+    transition: border-color 0.15s;
+}
+
+.active {
+    border-color: var(--primary);
+}
+
+.filled {
+    background: rgb(from var(--primary) r g b / 0.12);
+}

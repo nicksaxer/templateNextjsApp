@@ -28,7 +28,7 @@
 }
 
 .message[aria-pressed='true'] {
-    border-color: var(--accent);
+    border-color: var(--primary);
     background: var(--button-background);
 }
 

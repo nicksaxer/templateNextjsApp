@@ -20,3 +20,9 @@
 .empty p {
     color: var(--grey);
 }
+
+.title {
+    font-size: 1.3em;
+    font-weight: 500;
+    line-height: 1;
+}

@@ -1,5 +1,9 @@
 .badge[data-tone='info'] {
-    --tone: var(--accent);
+    --tone: var(--primary);
+}
+
+.badge[data-tone='grey'] {
+    --tone: var(--grey);
 }
 
 .badge[data-tone='success'] {
@@ -16,10 +20,15 @@
 
 .badge {
     display: inline-flex;
-    padding: 0.2em 0.7em;
-    border: 2px solid var(--tone);
-    background: color-mix(in srgb, var(--tone), transparent 85%);
-    border-radius: 5em;
+    padding: 0.1em 0.6em;
+    border: none;
+    background: color-mix(in oklab, var(--tone), transparent 80%);
+    border-radius: 0.5em;
     font-size: 0.8em;
     font-weight: 500;
+    color: color-mix(in oklab, var(--tone), var(--foreground) 30%);
+}
+
+.highlighted {
+    border: 2px solid var(--tone);
 }

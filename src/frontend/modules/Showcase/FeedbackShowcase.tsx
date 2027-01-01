@@ -13,6 +13,7 @@ import LoadingIndicator from '@frontend/library/elements/LoadingIndicator';
 import Skeleton from '@frontend/library/elements/Skeleton';
 import Progress from '@frontend/library/elements/Progress';
 import HLine from '@frontend/library/elements/HLine';
+import Steps from '@frontend/library/elements/Steps';
 import ProfilePicture from '@frontend/library/elements/ProfilePicture';
 import Button from '@frontend/library/inputs/Button';
 import TextInput from '@frontend/library/inputs/TextInput';
@@ -68,6 +69,7 @@ export default function FeedbackShowcase() {
                 <AlertBadge tone="success">Success message</AlertBadge>
                 <AlertBadge tone="warning">Warning message</AlertBadge>
                 <AlertBadge tone="error">Error message</AlertBadge>
+                <AlertBadge tone="grey">Neutral message</AlertBadge>
                 <h3>Alert modal</h3>
                 <TextInput label="Alert title" value={alertTitle} onChange={event => setAlertTitle(event.target.value)} />
                 <TextArea label="Alert content" value={alertContent} onChange={event => setAlertContent(event.target.value)} />
@@ -89,13 +91,15 @@ export default function FeedbackShowcase() {
                 </div>
                 <span role="status">{alertStatus}</span>
                 <h3>Badge</h3>
-                <div className={styles.buttonRow}><Badge>Info</Badge><Badge tone="success">Success</Badge><Badge tone="warning">Warning</Badge><Badge tone="error">Error</Badge></div>
+                <div className={styles.buttonRow}><Badge>Info</Badge><Badge tone="success">Success</Badge><Badge tone="warning">Warning</Badge><Badge tone="error">Error</Badge><Badge tone="grey">Grey</Badge><Badge highlighted>Highlighted</Badge></div>
             </div>
             <div className={styles.example}>
                 <h3>Skeleton & progress</h3>
                 <Skeleton lines={3} />
                 <Progress label="Example progress" value={progress} />
                 <label>Progress value <input aria-label="Progress value" type="range" min="0" max="100" value={progress} onChange={event => setProgress(Number(event.target.value))} /></label>
+                <h3>Steps</h3>
+                <Steps labels={['Account', 'Details', 'Done']} current={2} />
                 <h3>Formatting</h3>
                 <p>{formatCurrency(1234.5)}</p>
                 <p>{formatDate('2026-01-15T12:00:00.000Z')}</p>
@@ -117,6 +121,7 @@ export default function FeedbackShowcase() {
                         </div>
                     ) : <EmptyState title="No items" icon={faBoxOpen} action={<Button onClick={() => setItems(1)}>Add item</Button>}>Example empty state.</EmptyState>}
                 </Card>
+                <EmptyState title="No icon" icon={null}>Example empty state without an icon.</EmptyState>
                 <h3>Dialog</h3>
                 <Button onClick={() => setDialogOpen(true)}>Open dialog</Button>
                 <p role="status">{dialogName ? `Saved name: ${dialogName}` : 'No name saved yet.'}</p>

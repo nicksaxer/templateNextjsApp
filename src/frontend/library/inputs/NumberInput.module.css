@@ -21,7 +21,7 @@
 .stepper > button {
     display: grid;
     place-items: center;
-    color: var(--accent);
+    color: var(--primary);
     border-radius: 0.25rem;
     font-size: 0.65rem;
     min-height: 0;
@@ -29,11 +29,11 @@
 }
 
 .stepper.grey {
-    --accent: var(--grey);
+    --primary: var(--grey);
 }
 
 .stepper > button:hover {
-    background: color-mix(in srgb, var(--accent), transparent 80%);
+    background: color-mix(in srgb, var(--primary), transparent 80%);
 }
 
 .stepper > button:disabled {

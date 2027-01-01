@@ -4,6 +4,8 @@
     width: fit-content;
     height: 3em;
     border: none;
+    border-radius: 10px;
+    outline-offset: 10px !important;
     background: transparent;
     display: flex;
     flex-direction: row;
@@ -18,11 +20,18 @@
 
     /* Default hover expansion: wider horizontally, slightly shorter vertically */
     --btn-bg: var(--button-background);
-    --btn-border: 2px solid var(--accent);
+    --btn-border: 2px solid var(--primary);
     --btn-radius: 0.6em;
     --btn-shadow: none;
     --expand-x: 0.3em;
     --expand-y: -0.1em;
+}
+
+.children {
+    display: flex;
+    flex-direction: row;
+    align-items: center;
+    gap: 10px;
 }
 
 .button > * {
@@ -51,8 +60,8 @@
 .button:not(:disabled):focus-visible {
     z-index: 10;
     color: white;
-    --btn-bg: var(--accent);
-    --btn-shadow: 0px 0px 15px var(--accent);
+    --btn-bg: var(--primary);
+    --btn-shadow: 0px 0px 15px var(--primary);
     --btn-radius: 0.8em;
 }
 
@@ -63,7 +72,7 @@
 
 /* Variants */
 .button.filled {
-    --btn-bg: var(--accent);
+    --btn-bg: var(--primary);
     color: white;
 }
 
@@ -72,6 +81,7 @@
 }
 
 .button.buttonSimple {
+    outline-offset: 4px !important;
     --btn-border: none;
     --btn-bg: rgb(from var(--grey) r g b / 0.2);
     height: 2em;
@@ -89,12 +99,12 @@
 }
 
 .button.buttonSimple.filled {
-    --btn-bg: rgb(from var(--brightaccent) r g b / 0.2);
+    --btn-bg: rgb(from var(--primary) r g b / 0.2);
 }
 
 .button.buttonSimple.filled:not(:disabled):hover,
 .button.buttonSimple.filled:not(:disabled):focus-visible {
-    --btn-bg: rgb(from var(--brightaccent) r g b / 0.5);
+    --btn-bg: rgb(from var(--primary) r g b / 0.5);
 }
 
 .icon {
@@ -108,6 +118,7 @@
     flex-shrink: 0;
     --expand-x: 0px;
     --expand-y: 0px;
+    --btn-bg: rgb(from var(--primary) r g b / 0.3);
 }
 
 .iconOnly .pending,

@@ -18,7 +18,7 @@
     top: -0.1em;
     background-color: var(--background);
     line-height: 0.3;
-    color: var(--accent);
+    color: var(--primary);
     font-weight: 500;
     transition: 0.2s;
     font-size: 0.8em;
@@ -43,7 +43,7 @@
 .input {
     display: block;
     border-radius: 0.5em;
-    border: 2px solid var(--accent);
+    border: 2px solid var(--primary);
     padding: 0.6em var(--input-end, 1em) 0.6em 1em;
     outline: none;
     color: var(--foreground);
@@ -57,7 +57,7 @@
 
 .control:hover > .input,
 .control:focus-within > .input {
-    background-color: rgb(from var(--accent) r g b / 0.3);
+    background-color: rgb(from var(--primary) r g b / 0.3);
 }
 
 .input[aria-invalid='true'] {
@@ -81,11 +81,11 @@
 }
 
 .grey {
-    --accent: var(--border);
+    --primary: var(--border);
 }
 
 .grey > .label {
-    --accent: var(--grey);
+    --primary: var(--grey);
 }
 
 .small > .label {

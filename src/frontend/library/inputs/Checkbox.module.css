@@ -40,8 +40,8 @@
 }
 
 .checkbox input:checked {
-    background-color: var(--accent);
-    border-color: var(--accent);
+    background-color: var(--primary);
+    border-color: var(--primary);
 }
 
 .checkbox input:checked::before {
@@ -49,7 +49,7 @@
 }
 
 .checkbox input:focus-visible {
-    outline: 2px solid var(--accent);
+    outline: 2px solid var(--primary);
     outline-offset: 2px;
 }
 
