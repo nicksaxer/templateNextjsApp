@@ -1,7 +1,7 @@
 import test from 'node:test';
 import assert from 'node:assert/strict';
 import { renderMail } from '@backend/services/system/mail.service';
-import { getShowcase } from '@backend/queries/example/showcase.query';
+import { createShowcase } from '@backend/services/example/showcase.service';
 import { AppError } from '@backend/utils/error.util';
 import { getMailConfig, requiredEnv } from '@backend/config/env.config';
 
@@ -20,7 +20,7 @@ test('mail rendering includes layout and partials and escapes all substituted us
 });
 
 test('the gallery receives rendered welcome and project email previews', async () => {
-    const {mails} = await getShowcase();
+    const {mails} = await createShowcase();
     assert.equal(mails.length, 2);
     assert.match(mails[0].html, /<h1[^>]*>Welcome, <span[^>]*>Alex<\/span>!<\/h1>/);
     assert.match(mails[1].html, /<h1[^>]*>Sunday Studio<\/h1>/);

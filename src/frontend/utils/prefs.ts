@@ -1,8 +1,9 @@
 export type Theme = 'light' | 'dark';
 
-export function getTheme(value: string | undefined): Theme {
-    return value === 'light' ? 'light' : 'dark';
-}
+export const defaultTheme: Theme = 'dark';
+
+/** Applies the saved theme before the first paint, because prerendered pages can't know the visitor's cookie. */
+export const themeScript = `if (/(^|; )theme=light(;|$)/.test(document.cookie)) {document.documentElement.dataset.theme = 'light';}`;
 
 export function setTheme(theme: Theme): void {
     document.documentElement.dataset.theme = theme;

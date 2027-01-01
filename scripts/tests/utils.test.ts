@@ -1,8 +1,9 @@
 import test from 'node:test';
 import assert from 'node:assert/strict';
+import { runInNewContext } from 'node:vm';
 import delay from '@frontend/utils/delay';
 import { formatDate } from '@frontend/utils/format';
-import { getTheme } from '@frontend/utils/prefs';
+import { defaultTheme, themeScript } from '@frontend/utils/prefs';
 
 test('delay supports cancellation before and during a pending operation', async () => {
     const controller = new AbortController();
@@ -17,8 +18,12 @@ test('date formatting is deterministic across server and browser timezones', () 
 });
 
 test('a saved light theme is respected and missing or invalid preferences default to dark', () => {
-    assert.equal(getTheme('light'), 'light');
-    assert.equal(getTheme('dark'), 'dark');
-    assert.equal(getTheme(undefined), 'dark');
-    assert.equal(getTheme('sepia'), 'dark');
+    const themeFor = (cookie: string) => {
+        const dataset = {theme: defaultTheme};
+        runInNewContext(themeScript, {document: {cookie, documentElement: {dataset}}});
+        return dataset.theme;
+    };
+    assert.equal(themeFor('theme=light'), 'light');
+    assert.equal(themeFor('a=b; theme=light; c=d'), 'light');
+    for (const cookie of ['', 'theme=dark', 'theme=sepia', 'theme=lightish', 'other-theme=light']) {assert.equal(themeFor(cookie), 'dark');}
 });
